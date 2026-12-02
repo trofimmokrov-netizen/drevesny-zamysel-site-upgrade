@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eee9e1"><meta name="description" content="Интерактивная 3D-визуализация авторской тумбы — Древесный Замысел">
+<title>3D тумба — Древесный Замысел</title>
+<link rel="stylesheet" href="tumba-3d.css">
+<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" type="image/png" sizes="96x96" href="../favicons/favicon-96x96.png">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="tool-layout.css">
+<link rel="stylesheet" href="workshop-theme.css">
+</head>
+<body class="epoxy-cabinet">
+<main class="page">
+<header class="top"><div class="brand workshop-brand"><img src="../assets/images/logo-transparent.png" alt="" width="32" height="32"><span class="workshop-wordmark">Древесный Замысел<small>АВТОРСКАЯ МЕБЕЛЬ</small></span></div><span class="tag">3D · коллекция мебели</span><a href="index.html" class="backlink">← К коллекции</a></header>
+<section class="intro"><div><div class="kicker">Предметный дизайн · интерактивный просмотр</div><h1>Тумба с характером</h1></div><p class="subtitle">Авторская форма, деликатная розовая фактура, тёплый орех и латунные детали.</p></section>
+<p style="margin:0 0 18px;font-size:12px"><a href="showroom.html?item=cabinet" style="color:#7e614f;text-underline-offset:4px">Примерить тумбу на фотографии вашей комнаты ↗</a> · <a id="tumba-order" href="../index.html?service=epoxy#request-form" target="_top">Обсудить тумбу</a></p>
+<section class="viewer" aria-label="Вращаемая 3D модель тумбы">
+<canvas id="scene" aria-label="Трёхмерная модель: вращайте пальцем, чтобы осмотреть тумбу" tabindex="0"></canvas>
+<div class="loading" id="loading">Подготавливаем 3D-пространство...</div><div id="err">3D-просмотр не поддерживается этим браузером. Попробуйте открыть файл в Chrome.</div>
+<div class="corner">Интерактивная<br>визуализация</div><div class="stamp">01 / ДИЗАЙН-ПРОЕКТ</div>
+<div class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V7a2 2 0 0 1 4 0v4-8a2 2 0 0 1 4 0v8l.6-.6a2 2 0 0 1 3 2.6l-2.5 5A6 6 0 0 1 11.7 21H10a6 6 0 0 1-4-1.5L3 16a2 2 0 0 1 3-2.6l2 1.6"/></svg>Вращайте пальцем · двумя пальцами приближайте</div>
+<div class="zoomControls"><button id="plus" title="Приблизить" aria-label="Приблизить">+</button><button id="minus" title="Отдалить" aria-label="Отдалить">−</button></div>
+</section>
+<div class="toolbar"><div class="views" role="group" aria-label="Ракурс"><button class="chip active" data-view="angle">3/4 ракурс</button><button class="chip" data-view="front">Спереди</button><button class="chip" data-view="side">Сбоку</button><button class="chip" data-view="top">Сверху</button></div><div class="mode" role="group" aria-label="Окружение"><button class="active" data-mode="room">В интерьере</button><button data-mode="studio">Без интерьера</button></div></div>
+<footer class="foot"><div><div class="smalltitle">Концепция</div><div class="desc">Мягкая геометрия.<br>Выразительные детали.</div></div><div><div class="smalltitle">Материалы</div><div class="spec"><strong>Фасады</strong> — розовая фактурная отделка<br><strong>Корпус</strong> — тёмный орех<br><strong>Фурнитура</strong> — латунь, декоративные кисти</div></div></footer>
+<div class="notice">Демонстрационная 3D-модель создана по референсному изображению. Геометрия и материалы приближённые, не являются производственными чертежами.</div>
+</main>
+<script src="table-config.js"></script>
+<script src="site-data.js"></script>
+<script src="tumba-3d.js"></script>
+</body></html>

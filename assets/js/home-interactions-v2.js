@@ -41,6 +41,14 @@
   });
 
   burgerBtn.addEventListener('click', toggleBurgerMenu);
+  window.matchMedia('(min-width: 1350px)').addEventListener?.('change', event => {
+    if (!event.matches || !mobileMenu.classList.contains('active')) return;
+    const focusedLink = document.activeElement.closest('a');
+    toggleBurgerMenu(false);
+    const desktopLinks = [...document.querySelectorAll('.header-nav a')];
+    const focusTarget = desktopLinks.find(link => link.href === focusedLink?.href) || desktopLinks[0];
+    focusTarget?.focus({ preventScroll: true });
+  });
 
   const portfolioFilm = document.querySelector('.home-project-film__player');
   portfolioFilm?.addEventListener('toggle', () => {
@@ -148,9 +156,11 @@
   // request context, and the same topic should be attached to the Bitrix lead.
   const entryParams = new URLSearchParams(window.location.search);
   const incomingStairConfig = entryParams.get('stair_config');
+  const entryService = entryParams.get('service');
   const entryServiceTitles = new Map([
     ['electrical', 'Электроснабжение'],
-    ['lighting', 'Подсветка лестницы']
+    ['lighting', 'Подсветка лестницы'],
+    ['epoxy', 'Стол из эпоксидной смолы']
   ]);
   if (incomingStairConfig) {
     window.setSiteLeadInterest?.('Расчёт лестницы');
@@ -163,10 +173,12 @@
   // Keep the selected service visible when a visitor asks for a quote.
   function prepareLeadForm(link) {
     const productTitle = link?.closest('.product-card')?.querySelector('h3');
-    const entryTitle = !link && !incomingStairConfig ? entryServiceTitles.get(entryParams.get('service')) : undefined;
+    const fromServicePage = !link && !incomingStairConfig;
+    const entryTitle = fromServicePage ? entryServiceTitles.get(entryService) : undefined;
+    const tableConfig = fromServicePage && entryService === 'epoxy' ? entryParams.get('table_config') : '';
     const contactNote = document.querySelector('#contact .contact-start-note');
     const title = link?.dataset.leadService || entryTitle || productTitle?.textContent.trim();
-    window.setSiteLeadInterest?.(title || 'Расчёт лестницы');
+    window.setSiteLeadInterest?.(title || 'Расчёт лестницы', tableConfig);
     if (title && contactNote) {
       contactNote.textContent = `Вы выбрали направление «${title}». Оставьте контакты — менеджер уточнит детали и поможет с расчётом.`;
     } else if (contactNote && !incomingStairConfig) {

@@ -179,11 +179,11 @@
     }
   </style>
 
-  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261127-vacancy" />
+  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261201-header" />
   <!-- The portfolio already uses its own lightweight gallery. Avoid loading the
        old Swiper/PhotoSwipe bundle here: it eagerly decoded every gallery photo. -->
 
-  <link rel="stylesheet" href="./assets/css/home-refinements-v2-1.css?v=20261127-woodwork" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-1.css?v=20261202-table-card" />
 
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
@@ -201,7 +201,6 @@
     </a>
   </div>
 
-  <!-- Навигация теперь вне левого блока для удобного переноса на вторую строку -->
   <nav class="header-nav" role="navigation" aria-label="Основная навигация">
     <a href="#why" class="active">О нас</a>
     <a href="#products">Каталог</a>
@@ -458,10 +457,15 @@
         </div>
       </div>
 
-      <a class="epoxy-project-link" href="https://trofimmokrov-netizen.github.io/ksusha_epoxy_premium/index.html" target="_blank" rel="noopener noreferrer">
-        <img class="epoxy-project-link__image" src="./assets/images/projects/ksusha-epoxy-table.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
-        <span class="epoxy-project-link__copy"><span>Портфолио Ксении</span><strong>Авторские столы из эпоксидной смолы</strong></span>
-        <span class="epoxy-project-link__action">Перейти на сайт <span aria-hidden="true">↗</span></span>
+      <a class="epoxy-project-link" href="./stoly-iz-epoksidnoy-smoly/index.html" aria-labelledby="epoxy-project-title epoxy-project-action">
+        <span class="epoxy-project-link__media">
+          <img class="epoxy-project-link__image" src="./stoly-iz-epoksidnoy-smoly/assets/images/table-room.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+        </span>
+        <span class="epoxy-project-link__copy">
+          <strong class="epoxy-project-link__title" id="epoxy-project-title">Авторские столы из эпоксидной смолы</strong>
+          <span class="epoxy-project-link__description">Посмотрите готовые работы и соберите в 3D стол по своим размерам.</span>
+          <span class="epoxy-project-link__action" id="epoxy-project-action">Смотреть столы <span aria-hidden="true">→</span></span>
+        </span>
       </a>
 
       <div class="portfolio-resources">
@@ -745,8 +749,8 @@
   <section class="articles-section" id="articles" aria-labelledby="articles-heading">
     <div class="articles-inner">
       <p class="section-label">Полезное</p>
-      <h2 class="section-title" id="articles-heading">Несколько слов о лестницах</h2>
-      <p class="section-sub">Короткие заметки о материалах и этапах изготовления — на основе процесса работы мастерской.</p>
+      <h2 class="section-title" id="articles-heading">Журнал о лестницах и мебели</h2>
+      <p class="section-sub">Как выбрать материалы, подготовиться к монтажу и заказать лестницу или мебель по своим размерам.</p>
       <div class="articles-grid">
         <article class="article-card">
           <a class="article-card__link" href="./articles/metallicheskiy-karkas/" aria-labelledby="teaser-metallicheskiy-karkas">
@@ -804,12 +808,12 @@
           </a>
         </article>
         <article class="article-card">
-          <a class="article-card__link" href="./articles/kogda-planirovat/" aria-labelledby="teaser-kogda-planirovat">
-            <img class="article-card__image" src="./assets/images/portfolio/thumbs/closed-staircases-02.webp" width="540" height="720" alt="" loading="lazy" decoding="async">
+          <a class="article-card__link" href="./articles/razmery-obedennogo-stola/" aria-labelledby="teaser-razmery-obedennogo-stola">
+            <img class="article-card__image" src="./assets/images/portfolio/branded/thumbs/wooden-table-wide-legs.webp" width="540" height="720" alt="" loading="lazy" decoding="async">
             <div class="article-card__body">
-              <p class="article-kicker">Планирование</p>
-              <h3 id="teaser-kogda-planirovat">Когда начинать планировать лестницу в новом доме?</h3>
-              <p class="article-lead">Предварительную геометрию полезно согласовать до устройства проёма и чистовой отделки. Это помогает увязать лестницу с планировкой.</p>
+              <p class="article-kicker">Столы и столешницы</p>
+              <h3 id="teaser-razmery-obedennogo-stola">Как выбрать размер обеденного стола</h3>
+              <p class="article-lead">Проверьте на плане комнаты, где будут стулья, сколько места останется для прохода и как расположить опоры.</p>
               <span class="article-card__action">Читать статью <span aria-hidden="true">→</span></span>
             </div>
           </a>
@@ -923,10 +927,17 @@
       </div>
 
       <div class="form-right" id="request-form" tabindex="-1" role="region" aria-label="Форма заявки">
+        <div class="form-load-fallback" id="tableConfigSummary" hidden>
+          <strong>Параметры стола для обсуждения</strong>
+          <p style="overflow-wrap:anywhere"></p>
+        </div>
         <script>
           (function (w) {
             var selectedTopic = '';
+            var selectedTableConfig = '';
+            var tableConfigApplied = false;
             var activeForm = null;
+            var tableSummary = document.getElementById('tableConfigSummary');
             function applyTopic() {
               if (!activeForm || !selectedTopic || typeof activeForm.setProperty !== 'function') return;
               try {
@@ -934,14 +945,28 @@
               } catch (error) {
                 // The lead still submits normally if the optional CRM field has not been configured.
               }
+              if (selectedTableConfig || tableConfigApplied) {
+                try {
+                  activeForm.setProperty('table_config', selectedTableConfig);
+                  tableConfigApplied = Boolean(selectedTableConfig);
+                } catch (error) {
+                  // The summary is still visible when the optional CRM field is unavailable.
+                }
+              }
             }
-            w.setSiteLeadInterest = function (topic) {
+            w.setSiteLeadInterest = function (topic, tableConfig) {
               selectedTopic = String(topic || '').slice(0, 100);
+              selectedTableConfig = selectedTopic === 'Стол из эпоксидной смолы'
+                ? String(tableConfig || '').trim().slice(0, 500)
+                : '';
+              tableSummary.querySelector('p').textContent = selectedTableConfig;
+              tableSummary.hidden = !selectedTableConfig;
               applyTopic();
             };
             w.addEventListener('b24:form:init', function (event) {
               var form = event.detail && event.detail.object;
               if (form && form.identification && String(form.identification.id) === '1') {
+                if (form !== activeForm) tableConfigApplied = false;
                 activeForm = form;
                 applyTopic();
               }
@@ -1270,12 +1295,22 @@
   </section>
 
   <section class="home-vacancy" aria-labelledby="home-vacancy-title">
-    <div>
+    <div class="home-vacancy__copy">
       <p class="home-vacancy__label">Вакансии мастерской</p>
       <h2 id="home-vacancy-title">Требуется столяр-монтажник</h2>
-      <p>Изготовление деревянных лестниц в Губкино и монтаж на объектах в Москве и области.</p>
+      <p class="home-vacancy__intro">Изготовление деревянных лестниц в Губкино и монтаж на объектах в Москве и области.</p>
+      <div class="home-vacancy__actions">
+        <p class="home-vacancy__pay">Оплата <strong>от 150 000 ₽</strong></p>
+        <a class="home-vacancy__link" href="./vakansii/index.html">Смотреть вакансию <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <a class="home-vacancy__link" href="./vakansii/index.html">Смотреть вакансию <span aria-hidden="true">→</span></a>
+    <div class="home-vacancy__photo">
+      <img src="./assets/images/portfolio/stories/thumbs/derevyannye-paneli-na-verstake.webp"
+           srcset="./assets/images/portfolio/stories/thumbs/derevyannye-paneli-na-verstake.webp 382w, ./assets/images/portfolio/stories/derevyannye-paneli-na-verstake.webp 810w"
+           sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1120px) 36vw, 392px"
+           width="382" height="680" loading="lazy" decoding="async"
+           alt="Деревянные заготовки на верстаке в мастерской «Древесный Замысел»">
+    </div>
   </section>
 </main>
 
@@ -1351,7 +1386,7 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261127-woodwork"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261201-header"></script>
 <script>
   (function(w,d,u){
     var loaded=false;
@@ -1428,7 +1463,7 @@
 <link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
 <script defer src="./assets/js/wood-preview.js?v=20261109-walnut-webp"></script>
 <script defer src="./assets/js/motion-loader.js?v=20261118-loader-v28"></script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261127-woodwork" />
+<link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261129-woodwork" />
 <script>
   (() => {
     const dialog = document.getElementById('materialPreview');
@@ -1458,7 +1493,7 @@
     });
   })();
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261127-woodwork" />
+<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261129-woodwork" />
 
 </body>
 </html>

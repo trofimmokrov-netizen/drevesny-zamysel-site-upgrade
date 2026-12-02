@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>3D-примерка мебели в интерьере — Древесный Замысел</title>
+<link rel="stylesheet" href="showroom.css">
+<link rel="stylesheet" href="projects.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicons/favicon-96x96.png">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="tool-layout.css">
+<link rel="stylesheet" href="workshop-theme.css">
+</head>
+<body class="canva-showroom">
+<header>
+<a href="index.html#works" class="brand workshop-brand">
+<img src="../assets/images/logo-transparent.png" alt="" width="32" height="32">
+<span class="workshop-wordmark">Древесный Замысел<small>АВТОРСКАЯ МЕБЕЛЬ</small>
+</span>
+</a>
+<a href="index.html#works">Вернуться к коллекции</a>
+</header>
+<main>
+<div class="intro">
+<p class="eyebrow">Ваш интерьер. Новая история.</p>
+<h1>Найти своё <em>место.</em>
+</h1>
+<p>Рассмотрите объёмную концепцию предмета или примерьте её на фото и поверх живой камеры вашей комнаты.</p>
+</div>
+<div class="layout">
+<section class="workspace" aria-label="Визуальная примерка мебели">
+<div class="camera-panel">
+<button id="camera-start" class="button primary" type="button">Примерить через камеру <span aria-hidden="true">→</span>
+</button>
+<div class="camera-actions">
+<button id="camera-stop" type="button" hidden>Выключить камеру</button>
+<button id="camera-capture" type="button" hidden>Зафиксировать кадр</button>
+</div>
+<p id="camera-status" role="status" aria-live="polite">Камера включается только с вашего разрешения. Положение и масштаб задаются вручную.</p>
+</div>
+<div class="stage" id="stage">
+<video id="live-camera" muted autoplay playsinline aria-label="Живое изображение камеры вашей комнаты" hidden>
+</video>
+<img id="room" alt="Выбранная фотография вашей комнаты" hidden>
+<div class="studio-grid" aria-hidden="true">
+</div>
+<canvas id="model" tabindex="0" aria-label="3D-модель. Стрелки влево и вправо вращают, вверх и вниз меняют угол обзора.">
+</canvas>
+<div id="fallback" hidden>
+<img id="fallback-photo" alt="Фотография предмета">
+<p>3D не поддерживается в этом браузере. Откройте страницу в Chrome или Safari для примерки.</p>
+</div>
+<span class="stage-tag">КОНЦЕПТ / 3D</span>
+<span id="hint" class="stage-hint">Проведите по предмету, чтобы повернуть</span>
+</div>
+<div class="scene-tools">
+<div role="group" aria-label="Действие мышью или пальцем">
+<button id="rotate" aria-pressed="true">Вращать</button>
+<button id="move" aria-pressed="false">Перемещать</button>
+</div>
+<button id="reset">Сбросить ракурс</button>
+<label class="auto">
+<input type="checkbox" id="auto">Автовращение</label>
+</div>
+<p class="privacy">Фото и изображение камеры обрабатываются на вашем устройстве и не отправляются в мастерскую. Камера выключается при выходе из примерки.</p>
+</section>
+<aside>
+<label for="product" class="eyebrow">Выберите предмет</label>
+<select id="product">
+<option value="flora">Ботаника</option>
+<option value="autumn">Осенний сад</option>
+<option value="violet">Фиолетовый гербарий</option>
+<option value="ivory">Светлая река</option>
+<option value="poplar">Каповый тополь</option>
+<option value="cabinet">Розовая тумба</option>
+</select>
+<div class="reference">
+<img id="reference" alt="Фотография изделия для сравнения">
+<div>
+<span class="eyebrow">Оригинал</span>
+<p id="materials">
+</p>
+<a id="original-3d" href="tumba-3d.html" hidden>Подробная модель тумбы ↗</a>
+</div>
+</div>
+<div id="project-vault">
+</div>
+<div class="upload">
+<label class="button primary" for="upload">Загрузить фото комнаты <span aria-hidden="true">＋</span>
+</label>
+<input type="file" id="upload" accept="image/jpeg,image/png,image/webp" class="file-input">
+<p>JPG, PNG или WebP · до 15 МБ</p>
+<button id="remove" hidden>Убрать фотографию</button>
+<p id="status" role="status" aria-live="polite">
+</p>
+</div>
+<label class="range-label" for="size">Размер на экране <output id="size-value">100%</output>
+</label>
+<input id="size" type="range" min="35" max="200" value="100">
+<label class="range-label" for="angle">Поворот <output id="angle-value">25°</output>
+</label>
+<input id="angle" type="range" min="0" max="360" value="25">
+<label class="range-label" for="elevation">Ракурс сверху <output id="elevation-value">25°</output>
+</label>
+<input id="elevation" type="range" min="5" max="80" value="25">
+<label class="range-label" for="left">Положение по горизонтали</label>
+<input id="left" type="range" min="-80" max="80" value="0">
+<label class="range-label" for="up">Положение по вертикали</label>
+<input id="up" type="range" min="-80" max="80" value="0">
+<div class="dimensions">
+<p class="eyebrow">Предварительные размеры</p>
+<p id="dimension-text">
+</p>
+<small>Ориентиры для этой визуализации, не замеры готового изделия. Размеры и толщину уточнит мастер.</small>
+</div>
+<button id="save" class="button">Сохранить примерку PNG <span aria-hidden="true">↓</span>
+</button>
+<a id="order" class="order-link" href="../index.html?service=epoxy#request-form" target="_top">Обсудить этот предмет ↗</a>
+</aside>
+</div>
+<p class="notice">Модели передают общую форму и характер материалов. Рисунок древесины, ботаника и основание условные. Примерка на фото и поверх камеры не определяет реальный масштаб, перспективу и освещение комнаты; это визуальный ориентир, а не AR-измерение или производственный чертёж.</p>
+<p class="tool-policy">
+<a href="../privacy.html" target="_top">Политика обработки персональных данных</a>
+</p>
+</main>
+<script src="table-config.js">
+</script>
+<script src="site-data.js">
+</script>
+<script src="showroom.js">
+</script>
+<script src="camera.js">
+</script>
+<script src="projects.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Shared visual treatment for the furniture tools. */
+:root{--atelier-milk:#f5f2eb;--atelier-walnut:#302b25;--atelier-brass:#8a7047;--atelier-sand:#e7e0d4;--atelier-rule:#d5cbbc;--atelier-button:#b39a70}
+.canva-app{--paper:var(--atelier-milk);--ink:var(--atelier-walnut);--gold:var(--atelier-brass);--line:var(--atelier-rule)}
+.canva-app .primary{background:var(--atelier-button);color:#29231a;border:1px solid var(--atelier-button);box-shadow:none;border-radius:4px}
+.canva-app .primary:hover{background:#c4ae87}
+.canva-app .intro h1 em,.canva-app #contact h1 em,.canva-app #about h1 em{color:var(--atelier-walnut);font-style:normal}
+.canva-app .intro{padding-top:38px}
+.canva-app .product .arrow{color:#745832}
+.canva-app .product strong{font-size:21px}
+.canva-app .tabs [aria-current]{background:#e6dac5;color:#614a2b}
+.canva-app .room{background:#e9e1d3}
+.canva-app .room h2 em{color:var(--atelier-walnut);font-style:normal}
+.canva-app .studio-bar{background:var(--atelier-milk)}
+.canva-configurator{--bg:var(--atelier-milk);--ink:var(--atelier-walnut);--gold:var(--atelier-brass);--line:var(--atelier-rule)}
+.canva-configurator .primary,.canva-configurator .final-preview{background:var(--atelier-button);color:#29231a;border:1px solid #a4895e;border-radius:3px}
+.canva-configurator .option{border-radius:3px;border-color:#cfc2af;background:#f9f6ef}
+.canva-configurator .option[aria-pressed=true]{border-color:#907141;background:#e9ddc8;box-shadow:inset 0 0 0 1px #907141}
+.canva-configurator .option>strong{color:var(--atelier-walnut)}
+.canva-configurator .steps-nav button[aria-current=step]{background:#aa8e60;color:#211d16;border-color:#aa8e60}
+.canva-configurator .base-picture,.canva-configurator .shape-picture{color:#8b7046}
+.canva-configurator .visual-aside{border-color:var(--atelier-rule)}
+.canva-showroom:not(.embedded){--bg:var(--atelier-milk);--ink:var(--atelier-walnut);--gold:var(--atelier-brass);--line:var(--atelier-rule)}
+.canva-showroom:not(.embedded) .primary{background:var(--atelier-button);color:#29231a;border-color:#a58c62}
+.canva-showroom:not(.embedded) .scene-tools button[aria-pressed=true]{background:#a88b5c;color:#211c14;border-color:#a88b5c}
+.canva-showroom:not(.embedded) .stage{border-radius:3px}
+.canva-showroom:not(.embedded) .intro h1 em{color:var(--atelier-brass)}
+@media(max-width:600px){.canva-app .intro h1{font-size:clamp(39px,11vw,53px)}}
+.workshop-brand{display:inline-flex!important;align-items:center;gap:10px!important;text-decoration:none;white-space:nowrap;line-height:1.2;letter-spacing:normal!important}
+.workshop-brand>img{display:block;flex:0 0 32px;width:32px;height:32px;object-fit:contain}
+.workshop-brand .workshop-wordmark{display:block;font:17px/1.25 var(--font-display);letter-spacing:.01em;color:inherit}
+.workshop-brand .workshop-wordmark small{display:block;font:7px/1.5 var(--font-body);letter-spacing:.13em;margin-top:4px;color:inherit;opacity:.75}
+.canva-app header>.workshop-brand{font-size:inherit;letter-spacing:normal}
+.canva-app header>.mark{margin-left:auto}
+@media(max-width:1100px) and (min-width:901px){}
+@media(max-width:600px){.workshop-brand .workshop-wordmark{font-size:14px}
+.workshop-brand>img{width:28px;height:28px;flex-basis:28px}
+.workshop-brand{gap:8px!important}
+.canva-app header>.mark{display:none}
+.workshop-brand .workshop-wordmark small{font-size:6px;letter-spacing:.1em}
+.brandname{font-size:14px}}
+.canva-configurator,.canva-showroom,.canva-app,.epoxy-cabinet { font-family:var(--font-body); }
+.workshop-brand .workshop-wordmark small { font-family:var(--font-body); }
+.tool-policy { margin-top:22px; color:var(--muted,#545b51); }
+.tool-policy a { text-decoration:underline; text-underline-offset:3px; }

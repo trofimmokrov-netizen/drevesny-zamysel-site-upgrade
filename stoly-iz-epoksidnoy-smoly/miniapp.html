@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
+<title>Древесный Замысел · 3D</title>
+<link rel="stylesheet" href="miniapp.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicons/favicon-96x96.png">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="tool-layout.css">
+<link rel="stylesheet" href="workshop-theme.css">
+</head>
+<body class="canva-app">
+<header>
+<button id="back" hidden aria-label="Назад">←</button>
+<a href="#catalog" class="brand workshop-brand">
+<img src="../assets/images/logo-transparent.png" alt="" width="32" height="32">
+<span class="workshop-wordmark">Древесный Замысел<small>АВТОРСКАЯ МЕБЕЛЬ</small>
+</span>
+</a>
+<span class="mark">Дерево.<br>Характер.</span>
+</header>
+<main id="home">
+<section class="intro">
+<p class="eyebrow">Коллекционные предметы для вашей жизни</p>
+<h1 tabindex="-1">Природа.<br>
+<em>В вашей форме.</em>
+</h1>
+<p>От живой фактуры дерева — к предмету, который станет частью вашего дома.</p>
+<button class="primary" data-route="configure.html?item=custom">Создать свой стол <span>→</span>
+</button>
+</section>
+<div class="mini-projects">
+<button class="secondary" data-route="configure.html?library=1">Мои сохранённые проекты →</button>
+</div>
+<section class="collection">
+<div class="section-title">
+<h2>Пять характеров.</h2>
+<span>01—05</span>
+</div>
+<p>Реальные работы мастерской. Откройте образец и соберите свою 3D-концепцию.</p>
+<div id="catalog">
+</div>
+</section>
+<section class="room">
+<p class="eyebrow">В вашем пространстве</p>
+<h2>Сначала —<br>
+<em>примерить.</em>
+</h2>
+<p>Загрузите фото или включите камеру. Разместите предмет и подберите масштаб вручную — изображение остаётся на вашем устройстве.</p>
+<button data-route="showroom.html">Открыть студию примерки →</button>
+<small>Концептуальная модель. Масштаб и размеры требуют проверки.</small>
+</section>
+</main>
+<section id="studio" hidden>
+<div class="studio-bar">
+<span id="studio-title">Ваш предмет</span>
+<span>3D ATELIER</span>
+</div>
+<p id="loading" role="status">Открываем мастерскую…</p>
+<div id="load-error" hidden role="status">
+<h2>Мастерская пока не загрузилась.</h2>
+<p>Проверьте интернет и попробуйте ещё раз. Параметры в другом разделе сохраняются.</p>
+<button id="retry" class="primary">Повторить загрузку</button>
+<button id="open-browser" class="secondary">Открыть в браузере →</button>
+</div>
+<iframe id="workspace" title="3D-конструктор предмета" allow="camera; clipboard-write; web-share" hidden>
+</iframe>
+<iframe id="room-workspace" title="Примерка предмета в комнате" allow="camera; clipboard-write; web-share" hidden>
+</iframe>
+</section>
+<section id="contact" hidden>
+<p class="eyebrow">Напрямую с мастером</p>
+<h1 tabindex="-1">Ваш замысел.<br>
+<em>Наш диалог.</em>
+</h1>
+<p>Мастер поможет согласовать дерево, размеры, конструкцию и стоимость.</p>
+<a class="primary" href="https://t.me/TheWoodPlan">Написать в Telegram →</a>
+<a class="contact-link" href="tel:+74952751423">+7 (495) 275-14-23</a>
+<p>Для заявки с параметрами пройдите восемь шагов подбора. На последнем шаге можно передать параметры в заявку или подготовить сообщение для мастерской.</p>
+<div class="contact-buttons">
+<button data-route="configure.html">Подготовить проект →</button>
+<button data-route="about">О мастерской →</button>
+</div>
+<small>Нажатие на Telegram открывает переписку. Сообщение отправляете вы.</small>
+<a class="contact-link" href="../privacy.html">Политика обработки персональных данных</a>
+</section>
+<section id="about" class="about-page" hidden>
+<p class="eyebrow">Древесный Замысел</p>
+<h1 tabindex="-1">Мастерская<br>
+<em>Древесный Замысел</em>
+</h1>
+<img class="about-photo" src="assets/images/detail-02.webp" alt="Фактура дерева и ботаническая композиция в смоле">
+<h2>Дерево. Смола. Характер.</h2>
+<p>Древесный Замысел создаёт столы и предметы интерьера из дерева и эпоксидной смолы. Природный рисунок, ботанические композиции и детали становятся частью каждого изделия.</p>
+<p>В коллекции — реальные работы мастерской. Их фотографии объединены по изделиям: разные ракурсы одного стола не превращаются в отдельные товары.</p>
+<div class="about-process">
+<span>01 / Выберите характер</span>
+<p>Возьмите за основу работу из коллекции или начните со своей идеи.</p>
+<span>02 / Соберите концепцию</span>
+<p>Форма, дерево, заливка, размеры и опоры — в восьми шагах с живой 3D-моделью.</p>
+<span>03 / Согласуйте с мастером</span>
+<p>Точный материал, конструкцию, размеры, стоимость и сроки мастер подтвердит при согласовании.</p>
+</div>
+<button class="primary" data-route="configure.html">Начать свой проект →</button>
+<button class="secondary" data-route="contact">Связаться с мастером →</button>
+<p class="fine-print">3D — концепция для обсуждения. Реальный рисунок дерева и ботаники индивидуален. Размеры образцов предварительные.</p>
+</section>
+<nav class="tabs" aria-label="Разделы приложения">
+<button data-tab="catalog" aria-current="page">
+<span>◈</span>Коллекция</button>
+<button data-tab="configure">
+<span>◇</span>Мой предмет</button>
+<button data-tab="showroom">
+<span>⌑</span>Примерка</button>
+<button data-tab="contact">
+<span>→</span>Контакты</button>
+</nav>
+<script src="site-data.js">
+</script>
+<script src="telegram-bootstrap.js">
+</script>
+</body>
+</html>

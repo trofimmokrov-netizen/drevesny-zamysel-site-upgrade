@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>Ваш предмет — 8 шагов / Древесный Замысел</title>
+<link rel="stylesheet" href="configure.css">
+<link rel="stylesheet" href="projects.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicons/favicon-96x96.png">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="tool-layout.css">
+<link rel="stylesheet" href="workshop-theme.css">
+</head>
+<body class="canva-configurator">
+<header>
+<a class="logo workshop-brand" href="index.html">
+<img src="../assets/images/logo-transparent.png" alt="" width="32" height="32">
+<span class="workshop-wordmark">Древесный Замысел<small>АВТОРСКАЯ МЕБЕЛЬ</small>
+</span>
+</a>
+<a href="index.html#works">К коллекции</a>
+</header>
+<main>
+<div class="heading">
+<p class="eyebrow">Ваш предмет / ваш характер</p>
+<h1>Начнём <em>с вас.</em>
+</h1>
+<p>Восемь небольших шагов — и у мастерской будет понятная отправная точка для вашего проекта.</p>
+</div>
+<div class="wizard-layout">
+<section class="wizard" aria-labelledby="step-title">
+<div id="project-vault">
+</div>
+<div class="config-tools" role="group" aria-label="История изменений">
+<button id="undo" type="button" disabled>↶ Отменить</button>
+<button id="redo" type="button" disabled>↷ Вернуть</button>
+<button id="reset-config" type="button">Сбросить параметры</button>
+</div>
+<p id="current-spec" class="current-spec" aria-live="polite">
+</p>
+<p class="draft-note">Черновик сохраняется только в этой вкладке. Варианты — пожелания к проекту, исполнение подтвердит мастер.</p>
+<nav class="steps-nav" id="steps-nav" aria-label="Шаги подбора">
+</nav>
+<p class="step-counter" id="step-counter">
+</p>
+<h2 id="step-title" tabindex="-1">
+</h2>
+<p class="step-note" id="step-note">
+</p>
+<form id="step-form" novalidate>
+<div id="step-content">
+</div>
+<p id="step-error" role="alert">
+</p>
+<div class="wizard-buttons">
+<button id="previous" type="button">Назад</button>
+<button id="next" type="submit" class="primary">Продолжить <span aria-hidden="true">→</span>
+</button>
+</div>
+</form>
+<div id="result" hidden>
+<div class="price-box">
+<span class="eyebrow">Стоимость вашего проекта</span>
+<h3>Индивидуальный расчёт</h3>
+<p id="reference-price">
+</p>
+<small>Точная смета появится после согласования размеров, материалов и конструкции. Доплаты за выбранные изменения здесь не рассчитываются.</small>
+</div>
+<a id="final-preview" class="final-preview" href="showroom.html">Открыть итоговый 3D-вариант и примерить в комнате</a>
+<h3 class="summary-title">Ваш замысел</h3>
+<pre id="result-text">
+</pre>
+<button id="copy" class="full-button">Скопировать бриф</button>
+<p id="copy-status" role="status">
+</p>
+<div class="contact-actions">
+<a id="telegram" class="primary" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+<a href="../index.html?service=epoxy#request-form" id="project-request" target="_top">Передать параметры в заявку</a>
+<a href="tel:+74952751423">Позвонить +7 (495) 275-14-23</a>
+</div>
+<p class="contact-note">В форме подставятся параметры проекта. В Telegram вы отправляете сообщение сами.</p>
+<button type="button" id="edit-result" class="edit-link">Изменить параметры</button>
+</div>
+</section>
+<aside class="visual-aside">
+<div class="live-3d-header">
+<span>ВАШ ПРЕДМЕТ / 3D</span>
+<span id="preview-status" role="status">Загружаем модель</span>
+</div>
+<iframe id="live-preview" title="Живая 3D-визуализация выбранных параметров" src="showroom.html?embed=1&amp;item=flora&amp;v=20261018-workshop" loading="eager">
+</iframe>
+<p class="model-note">Меняйте форму, материал и размеры — модель обновляется. Вращайте её пальцем или мышью.</p>
+<div class="reference-frame">
+<img id="reference-photo" alt="Пример работы для вдохновения">
+<span>ОБРАЗЕЦ ДЛЯ ВДОХНОВЕНИЯ</span>
+</div>
+<h3 id="reference-name">
+</h3>
+<p id="live-summary">
+</p>
+<a id="preview-link" href="showroom.html">Рассмотреть концепцию в 3D</a>
+<p class="reference-note">3D показывает выбранную концепцию, фотография — реальный образец. Точный рисунок дерева, ботаника и конструкция уточняются с мастером. Размеры по умолчанию предварительные.</p>
+</aside>
+</div>
+<p class="disclaimer">Подбор формирует пожелания, а не готовый проект или обязательную смету. Возможность исполнения, точные размеры, толщина, материалы, сроки и стоимость согласуются с мастером. Фото комнаты из студии примерки в этот бриф не передаётся.</p>
+<p class="tool-policy">
+<a href="../privacy.html" target="_top">Политика обработки персональных данных</a>
+</p>
+</main>
+<script src="table-config.js">
+</script>
+<script src="site-data.js">
+</script>
+<script src="configure.js">
+</script>
+<script src="projects.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+:root {
+  --epoxy-forest: #263e31;
+  --epoxy-dark: #182d23;
+  --epoxy-paper: #f6f3ed;
+  --epoxy-white: #fffefa;
+  --epoxy-sage: #e6ebe4;
+  --epoxy-line: #d8d7ca;
+  --epoxy-gold: #755937;
+}
+
+html { scroll-padding-top: 92px; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #a58350; outline-offset: 4px; }
+.workshop-brand > img { width: 38px; height: 38px; object-fit: contain; }
+
+.epoxy-workshop {
+  --paper: var(--epoxy-paper);
+  --pine: var(--epoxy-dark);
+  --ink: #26382e;
+  --line: var(--epoxy-line);
+  color: var(--epoxy-dark);
+  background: var(--epoxy-paper);
+}
+
+.epoxy-workshop .topbar { background: var(--epoxy-white); color: var(--epoxy-dark); border-color: var(--epoxy-line); }
+.epoxy-workshop .hero { background: var(--epoxy-dark); }
+.epoxy-workshop .hero-text { align-items: center; color: var(--epoxy-white); text-align: center; }
+.epoxy-workshop .hero-text > * { opacity: 1; animation: none; }
+.epoxy-workshop .hero-title { max-width: 18ch; margin-inline: auto; color: var(--epoxy-white); font-size: clamp(48px, 4.8vw, 76px); line-height: 1.02; text-wrap: balance; }
+.epoxy-workshop .hero-title em, .epoxy-workshop .hero-kicker { color: #ded0ae; }
+.epoxy-workshop .hero-desc { max-width: 43ch; margin-inline: auto; color: #e4e8df; }
+.epoxy-workshop .hero-action { justify-content: center; }
+.epoxy-workshop .hero-foot { justify-content: center; }
+.epoxy-workshop .hero-action > :is(a, button) { min-height: 44px; }
+.epoxy-workshop .hero-action .btn { border-color: var(--epoxy-white); background: var(--epoxy-white); color: var(--epoxy-dark); }
+.epoxy-workshop .hero-action .btn:hover { border-color: #e7d8b4; background: #e7d8b4; }
+.epoxy-workshop .hero-action .link-line { border: 1px solid #beab83; background: transparent; color: var(--epoxy-white); }
+.epoxy-workshop .hero-action .link-line:hover { background: #314a3a; }
+.epoxy-workshop .hero-foot, .epoxy-workshop .hero-discover { color: #e4e8df; }
+.epoxy-workshop :is(.collection, .order, .decision) { background: var(--epoxy-paper); }
+.epoxy-workshop :is(.story, .craft, .telegram-atelier) { background: var(--epoxy-sage); }
+.epoxy-workshop :is(.section-head, .order-head, .film-head) { text-align: center; }
+.epoxy-workshop .section-head > p:last-child { margin-inline: auto; }
+.epoxy-workshop .project-info { align-items: center; }
+.epoxy-workshop .project-dimensions { text-wrap: pretty; }
+.epoxy-workshop .crm { min-height: 0; background: var(--epoxy-white); text-align: center; }
+.epoxy-workshop .crm > p { margin-inline: auto; max-width: 52ch; }
+.epoxy-workshop .crm-contacts { justify-content: center; }
+.epoxy-workshop .workshop-order { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 9px 18px; border-radius: 3px; background: var(--epoxy-forest); color: var(--epoxy-white); text-decoration: none; }
+.epoxy-workshop .workshop-order:hover { background: var(--epoxy-dark); }
+.epoxy-workshop .reveal { opacity: 1; transform: none; }
+.epoxy-workshop #project-modal .modal-img-box { min-width: 0; }
+.epoxy-workshop .cookie-consent-preferences { margin: 10px auto; text-align: center; }
+.epoxy-workshop > .cookie-consent-banner { position: static; inset: auto; width: min(520px, calc(100% - 32px)); max-width: none; max-height: none; margin: 0 auto 20px; overflow: visible; }
+
+@media (max-width: 940px) {
+  .epoxy-workshop .hero-title { font-size: clamp(42px, 8vw, 68px); }
+  .epoxy-workshop .hero-action { align-items: center; }
+}
+@media (max-width: 580px) {
+  html { scroll-padding-top: 68px; }
+  .epoxy-workshop .hero-title { max-width: 14ch; font-size: clamp(40px, 9vw, 58px); }
+  .epoxy-workshop .hero-action { gap: 10px; }
+  .epoxy-workshop .hero-foot > span { display: none; }
+  .epoxy-workshop .crm-contacts { gap: 10px 16px; }
+}

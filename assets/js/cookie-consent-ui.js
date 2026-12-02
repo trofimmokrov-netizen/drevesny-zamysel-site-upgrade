@@ -4,6 +4,7 @@
   const siteRoot = currentScript ? new URL('../..', currentScript.src) : new URL('./', location.href);
   const policyUrl = new URL('privacy.html', siteRoot).href;
   const analyticsOnly = currentScript?.dataset.services === 'analytics';
+  const articleFooter = document.querySelector('.article-site-footer');
   const serviceCopy = analyticsOnly
     ? 'Яндекс Метрика и Вебвизор включаются только после вашего разрешения. Если отклонить, статистика останется выключенной. Выбор можно изменить в настройках ниже.'
     : 'Яндекс Метрика (статистика и Вебвизор), чат и карта загружаются после разрешения. Выбор можно изменить в настройках внизу страницы. Форма заявки остаётся доступна; её согласие оформляется отдельно.';
@@ -18,26 +19,48 @@
     banner.id = 'cookieBanner';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', 'Настройки cookie и внешних сервисов');
-    banner.innerHTML = `<div><strong class="cookie-consent-banner__title">Настройки cookie и внешних сервисов</strong><span>${serviceCopy}</span> <a class="cookie-consent-banner__policy" href="${policyUrl}">Политика обработки данных</a>.</div><div class="cookie-consent-banner__actions"><button class="cookie-consent-banner__button cookie-consent-banner__button--reject" id="cookieRejectButton" type="button">Отклонить необязательные</button><button class="cookie-consent-banner__button" id="cookieAcceptButton" type="button">Разрешить сервисы</button></div>`;
-    document.body.append(banner);
+    const title = articleFooter ? 'Настройки аналитики' : 'Настройки cookie и внешних сервисов';
+    const description = articleFooter
+      ? 'Разрешите Яндекс Метрику и Вебвизор, чтобы помочь нам понять, как пользуются сайтом. Выбор можно изменить в этом разделе.'
+      : `${serviceCopy} <a class="cookie-consent-banner__policy" href="${policyUrl}">Политика обработки данных</a>.`;
+    const rejectLabel = articleFooter ? 'Только необходимые' : 'Отклонить необязательные';
+    const acceptLabel = articleFooter ? 'Разрешить аналитику' : 'Разрешить сервисы';
+    banner.setAttribute('aria-label', title);
+    banner.innerHTML = `<div><strong class="cookie-consent-banner__title">${title}</strong><span>${description}</span></div><div class="cookie-consent-banner__actions"><button class="cookie-consent-banner__button cookie-consent-banner__button--reject" id="cookieRejectButton" type="button">${rejectLabel}</button><button class="cookie-consent-banner__button" id="cookieAcceptButton" type="button">${acceptLabel}</button></div>`;
+    (articleFooter || document.body).append(banner);
   }
 
-  if (!document.getElementById('cookieSettingsButton')) {
-    const host = document.querySelector('footer, .article-shell, main') || document.body;
+  let settingsButton = document.getElementById('cookieSettingsButton');
+  if (!settingsButton) {
+    const footer = document.querySelector('body > footer') || document.querySelector('footer');
+    const host = footer || document.querySelector('.article-shell') || document.querySelector('main') || document.body;
     const wrapper = document.createElement('p');
-    wrapper.className = 'cookie-consent-preferences';
-    wrapper.innerHTML = '<button class="cookie-consent-preferences__button" id="cookieSettingsButton" type="button">Настройки cookie</button>';
+    wrapper.className = `cookie-consent-preferences cookie-consent-preferences--${footer ? 'footer' : 'standalone'}`;
+    settingsButton = document.createElement('button');
+    settingsButton.className = 'cookie-consent-preferences__button';
+    settingsButton.id = 'cookieSettingsButton';
+    settingsButton.type = 'button';
+    settingsButton.textContent = 'Настройки cookie';
+    wrapper.append(settingsButton);
     host.append(wrapper);
   }
+  settingsButton.setAttribute('aria-controls', banner.id);
+  settingsButton.setAttribute('aria-expanded', String(banner.classList.contains('is-visible')));
+  let openedFromSettings = false;
 
   const showBanner = () => {
     banner.classList.add('is-visible');
     document.body.classList.add('cookie-banner-visible');
+    settingsButton.setAttribute('aria-expanded', 'true');
   };
   const hideBanner = () => {
     banner.classList.remove('is-visible');
     document.body.classList.remove('cookie-banner-visible');
+    settingsButton.setAttribute('aria-expanded', 'false');
+    if (openedFromSettings) {
+      openedFromSettings = false;
+      settingsButton.focus({ preventScroll: true });
+    }
   };
   if (!['accepted', 'rejected'].includes(choice)) showBanner();
 
@@ -56,9 +79,22 @@
 
   banner.querySelector('#cookieAcceptButton')?.addEventListener('click', () => saveChoice('accepted'));
   banner.querySelector('#cookieRejectButton')?.addEventListener('click', () => saveChoice('rejected'));
-  document.getElementById('cookieSettingsButton')?.addEventListener('click', () => {
+  if (articleFooter) {
+    banner.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !openedFromSettings) return;
+      event.preventDefault();
+      hideBanner();
+    });
+  }
+  settingsButton.addEventListener('click', () => {
+    if (articleFooter && openedFromSettings) {
+      hideBanner();
+      return;
+    }
+    openedFromSettings = true;
     showBanner();
-    banner.querySelector('#cookieRejectButton')?.focus({ preventScroll: true });
     if (getComputedStyle(banner).position !== 'fixed') banner.scrollIntoView({ block: 'nearest' });
+    banner.querySelector('#cookieRejectButton')?.focus({ preventScroll: true });
   });
+  settingsButton.hidden = false;
 })();
