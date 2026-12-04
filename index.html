@@ -140,7 +140,8 @@
   <link rel="preload" href="./assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./assets/css/typography.css">
-  <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="./assets/images/hero-mobile.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 768px)" />
+  <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 769px)" />
   <link rel="stylesheet" href="./assets/css/wood-preview.css" />
   <link rel="stylesheet" href="./assets/css/reviews.css?v=20261118-clean-cards" />
   <!-- Fetch the small interaction layer early, then apply it after page styles
@@ -179,7 +180,7 @@
     }
   </style>
 
-  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261204-mobile-v4" />
+  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261204-hero-src" />
   <!-- The portfolio already uses its own lightweight gallery. Avoid loading the
        old Swiper/PhotoSwipe bundle here: it eagerly decoded every gallery photo. -->
 
@@ -188,7 +189,7 @@
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
 
-  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261204-mobile-v4" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261204-hero-src" />
   <style id="motion-css-fallback">
   @keyframes motion-lite-rise {
     from { transform:translate3d(0,9px,0); }

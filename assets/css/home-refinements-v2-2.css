@@ -602,7 +602,7 @@
     inset:-3%;
     z-index:0;
     pointer-events:none;
-    background:url("../images/hero.webp") center / cover no-repeat;
+    background:var(--hero-image, url("../images/hero.webp")) center / cover no-repeat;
     transform:scale(1.04);
     transform-origin:center;
     backface-visibility:hidden;
