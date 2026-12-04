@@ -2,19 +2,30 @@
   // Smooth scroll for nav links & mobile menu handling
   const burgerBtn = document.querySelector('.burger-btn');
   const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose = mobileMenu.querySelector('.mobile-menu__close');
+  const menuBackground = document.querySelectorAll('.site-header, #main-content, .site-footer');
   const getScrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-  function toggleBurgerMenu(forceOpen) {
-    const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !mobileMenu.classList.contains('active');
+  function toggleBurgerMenu(forceOpen, restoreFocus = true) {
+    const wasOpen = mobileMenu.classList.contains('active');
+    const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !wasOpen;
+    if (!isOpen) menuBackground.forEach(element => { element.inert = false; });
     burgerBtn.classList.toggle('active', isOpen);
-    mobileMenu.classList.toggle('active', isOpen);
     burgerBtn.setAttribute('aria-expanded', String(isOpen));
     burgerBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-    mobileMenu.inert = !isOpen;
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    document.documentElement.classList.toggle('mobile-navigation-open', isOpen);
     if (isOpen) {
-      mobileMenu.querySelector('.mobile-nav-links a')?.focus({ preventScroll: true });
+      mobileMenu.inert = false;
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileMenu.classList.add('active');
+      mobileMenu.scrollTop = 0;
+      menuClose.focus({ preventScroll: true });
+      menuBackground.forEach(element => { element.inert = true; });
+    } else {
+      if (wasOpen && restoreFocus) burgerBtn.focus({ preventScroll: true });
+      mobileMenu.inert = true;
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.classList.remove('active');
     }
   }
   document.addEventListener('keydown', event => {
@@ -22,11 +33,11 @@
     if (event.key === 'Escape') {
       event.preventDefault();
       toggleBurgerMenu(false);
-      burgerBtn.focus();
       return;
     }
     if (event.key === 'Tab') {
-      const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(element => element.getClientRects().length);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -41,14 +52,30 @@
   });
 
   burgerBtn.addEventListener('click', toggleBurgerMenu);
+  menuClose.addEventListener('click', () => toggleBurgerMenu(false));
+  mobileMenu.addEventListener('click', event => {
+    if (event.target === mobileMenu) toggleBurgerMenu(false);
+  });
   window.matchMedia('(min-width: 1350px)').addEventListener?.('change', event => {
     if (!event.matches || !mobileMenu.classList.contains('active')) return;
     const focusedLink = document.activeElement.closest('a');
-    toggleBurgerMenu(false);
+    toggleBurgerMenu(false, false);
     const desktopLinks = [...document.querySelectorAll('.header-nav a')];
     const focusTarget = desktopLinks.find(link => link.href === focusedLink?.href) || desktopLinks[0];
     focusTarget?.focus({ preventScroll: true });
   });
+
+  if ('IntersectionObserver' in window) {
+    const visibleActions = new Set();
+    const contactActions = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visibleActions.add(target);
+        else visibleActions.delete(target);
+      });
+      document.documentElement.classList.toggle('contact-controls-in-view', visibleActions.size > 0);
+    }, { rootMargin: '0px 0px 72px 0px' });
+    document.querySelectorAll('.hero-cta-row, #request-form').forEach(element => contactActions.observe(element));
+  }
 
   const portfolioFilm = document.querySelector('.home-project-film__player');
   portfolioFilm?.addEventListener('toggle', () => {
@@ -102,7 +129,7 @@
       const target = articlesJump ? document.getElementById('articles-heading')
         : hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
       const menuWasOpen = mobileMenu.classList.contains('active');
-      if (menuWasOpen) toggleBurgerMenu(false);
+      if (menuWasOpen) toggleBurgerMenu(false, !target);
       if (target) {
         e.preventDefault();
         if (formJump) prepareLeadForm(a);

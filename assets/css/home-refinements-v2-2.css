@@ -329,7 +329,7 @@
   @media(max-width:900px) {
     .mobile-menu {
       align-items:center;
-      padding:calc(82px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
+      padding-bottom:calc(26px + env(safe-area-inset-bottom));
     }
     .mobile-nav-links {
       width:min(100%, 440px);
@@ -572,7 +572,7 @@
     .site-header .header-right > .header-socials .social-link { width:28px; height:28px; }
     .site-header .header-right > .header-socials .social-link img { display:block; width:28px; height:28px; }
     .site-header .header-right { gap:8px; }
-    .site-header .burger-btn { flex:0 0 40px; width:40px; height:44px; }
+    .site-header .burger-btn { flex:0 0 44px; width:44px; height:44px; }
   }
   @media (max-width: 360px) {
     .site-header .header-right > .header-socials { gap:4px; }

@@ -54,6 +54,11 @@ body > .cookie-consent-banner { position: static; inset: auto; width: min(520px,
 @media (max-width: 720px) {
   .vacancy-shell { width: calc(100% - 32px); }
   .vacancy-hero, .vacancy-details { grid-template-columns: minmax(0, 1fr); }
-  .vacancy-hero h1 { font-size: clamp(38px, 10.6vw, 56px); }
+  .vacancy-hero h1 { font-size: clamp(38px, 10.6vw, 56px); overflow-wrap: anywhere; }
+  .vacancy-pay { justify-content: center; }
   .vacancy-photo img { aspect-ratio: 4 / 3; max-height: 360px; }
+}
+
+@media (max-width: 480px) {
+  .vacancy-top > nav, .vacancy-top-links { justify-content: center; }
 }

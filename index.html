@@ -179,7 +179,7 @@
     }
   </style>
 
-  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261201-header" />
+  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261204-mobile-v4" />
   <!-- The portfolio already uses its own lightweight gallery. Avoid loading the
        old Swiper/PhotoSwipe bundle here: it eagerly decoded every gallery photo. -->
 
@@ -188,6 +188,30 @@
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
 
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261204-mobile-v4" />
+  <style id="motion-css-fallback">
+  @keyframes motion-lite-rise {
+    from { transform:translate3d(0,9px,0); }
+    to { transform:translate3d(0,0,0); }
+  }
+  .motion-lite .motion-lite-reveal {
+    animation:motion-lite-rise .78s cubic-bezier(.22,.61,.36,1) var(--motion-lite-delay,0s) both;
+  }
+  @media(prefers-reduced-motion:reduce) { .motion-lite .motion-lite-reveal { animation:none !important; } }
+  .motion-css-fallback .motion-css-reveal {
+    opacity:1;
+    transform:translateY(14px);
+    transition:transform .96s cubic-bezier(.22,.61,.36,1);
+  }
+  .motion-css-fallback .motion-css-reveal.motion-css-visible { opacity:1; transform:translateY(0); }
+  .motion-lite.motion-css-fallback .motion-css-reveal { transform:translateY(10px); transition-duration:.78s; }
+  @media (prefers-reduced-motion:reduce) {
+    .motion-css-fallback .motion-css-reveal { opacity:1; transform:none; transition:none; }
+  }
+</style>
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261204-mobile-v4" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261204-mobile-v4" />
 </head>
 <body>
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -247,6 +271,7 @@
 
 <!-- MOBILE MENU OVERLAY -->
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" aria-hidden="true" inert>
+  <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><span aria-hidden="true">×</span></button>
   <nav class="mobile-nav-links">
     <a href="#why">О нас</a>
     <a href="#products">Каталог</a>
@@ -1386,7 +1411,7 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261201-header"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261204-mobile-v4"></script>
 <script>
   (function(w,d,u){
     var loaded=false;
@@ -1439,31 +1464,8 @@
     catch (_) {}
   })(window,document,'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_1_mxd7ow.js');
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css" />
-<style id="motion-css-fallback">
-  @keyframes motion-lite-rise {
-    from { transform:translate3d(0,9px,0); }
-    to { transform:translate3d(0,0,0); }
-  }
-  .motion-lite .motion-lite-reveal {
-    animation:motion-lite-rise .78s cubic-bezier(.22,.61,.36,1) var(--motion-lite-delay,0s) both;
-  }
-  @media(prefers-reduced-motion:reduce) { .motion-lite .motion-lite-reveal { animation:none !important; } }
-  .motion-css-fallback .motion-css-reveal {
-    opacity:1;
-    transform:translateY(14px);
-    transition:transform .96s cubic-bezier(.22,.61,.36,1);
-  }
-  .motion-css-fallback .motion-css-reveal.motion-css-visible { opacity:1; transform:translateY(0); }
-  .motion-lite.motion-css-fallback .motion-css-reveal { transform:translateY(10px); transition-duration:.78s; }
-  @media (prefers-reduced-motion:reduce) {
-    .motion-css-fallback .motion-css-reveal { opacity:1; transform:none; transition:none; }
-  }
-</style>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
 <script defer src="./assets/js/wood-preview.js?v=20261109-walnut-webp"></script>
 <script defer src="./assets/js/motion-loader.js?v=20261118-loader-v28"></script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261129-woodwork" />
 <script>
   (() => {
     const dialog = document.getElementById('materialPreview');
@@ -1493,7 +1495,6 @@
     });
   })();
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261129-woodwork" />
 
 </body>
 </html>
