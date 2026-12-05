@@ -140,7 +140,8 @@
   <link rel="preload" href="./assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./assets/css/typography.css">
-  <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="./assets/images/hero-mobile.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 768px)" />
+  <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 769px)" />
   <link rel="stylesheet" href="./assets/css/wood-preview.css" />
   <link rel="stylesheet" href="./assets/css/reviews.css?v=20261118-clean-cards" />
   <!-- Fetch the small interaction layer early, then apply it after page styles
@@ -179,15 +180,39 @@
     }
   </style>
 
-  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261201-header" />
+  <link rel="stylesheet" href="./assets/css/home-base-v2.css?v=20261204-hero-src" />
   <!-- The portfolio already uses its own lightweight gallery. Avoid loading the
        old Swiper/PhotoSwipe bundle here: it eagerly decoded every gallery photo. -->
 
-  <link rel="stylesheet" href="./assets/css/home-refinements-v2-1.css?v=20261202-table-card" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-1.css?v=20261205-mobile-cards" />
 
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
 
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261205-mobile-cards" />
+  <style id="motion-css-fallback">
+  @keyframes motion-lite-rise {
+    from { transform:translate3d(0,9px,0); }
+    to { transform:translate3d(0,0,0); }
+  }
+  .motion-lite .motion-lite-reveal {
+    animation:motion-lite-rise .78s cubic-bezier(.22,.61,.36,1) var(--motion-lite-delay,0s) both;
+  }
+  @media(prefers-reduced-motion:reduce) { .motion-lite .motion-lite-reveal { animation:none !important; } }
+  .motion-css-fallback .motion-css-reveal {
+    opacity:1;
+    transform:translateY(14px);
+    transition:transform .96s cubic-bezier(.22,.61,.36,1);
+  }
+  .motion-css-fallback .motion-css-reveal.motion-css-visible { opacity:1; transform:translateY(0); }
+  .motion-lite.motion-css-fallback .motion-css-reveal { transform:translateY(10px); transition-duration:.78s; }
+  @media (prefers-reduced-motion:reduce) {
+    .motion-css-fallback .motion-css-reveal { opacity:1; transform:none; transition:none; }
+  }
+</style>
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261204-mobile-v4" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261205-mobile-cards" />
 </head>
 <body>
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -247,6 +272,7 @@
 
 <!-- MOBILE MENU OVERLAY -->
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" aria-hidden="true" inert>
+  <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><span aria-hidden="true">×</span></button>
   <nav class="mobile-nav-links">
     <a href="#why">О нас</a>
     <a href="#products">Каталог</a>
@@ -351,7 +377,7 @@
               </div>
               <div class="product-body">
                 <h3>Лестницы закрытого типа</h3>
-                <p>Ступени и подступёнки образуют цельный, аккуратный марш. Подходит для классических и современных интерьеров. Каркас изготавливаем из швеллера или листового металла.</p>
+                <p>Ступени и подступёнки образуют цельный, аккуратный марш. <span class="product-body__detail">Подходит для классических и современных интерьеров. Каркас изготавливаем из швеллера или листового металла.</span></p>
                 <ul class="product-fit" aria-label="Особенности закрытой лестницы"><li>Подступёнки</li><li>Цельный силуэт</li><li>Каркас под отделку</li></ul>
                 <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
                 <a class="btn-card" href="./portfolio.html#zakrytye" id="btn-gallery-closedType" aria-label="Открыть примеры работ: лестницы закрытого типа">Примеры работ</a>
@@ -367,7 +393,7 @@
               </div>
               <div class="product-body">
                 <h3>Лестницы открытого типа</h3>
-                <p>Ступени без подступёнков пропускают свет и визуально облегчают интерьер. Каркас остаётся частью дизайна: можно выбрать форму косоура и цвет окраски.</p>
+                <p>Ступени без подступёнков пропускают свет и визуально облегчают интерьер. <span class="product-body__detail">Каркас остаётся частью дизайна: можно выбрать форму косоура и цвет окраски.</span></p>
                 <ul class="product-fit" aria-label="Особенности открытой лестницы"><li>Больше света</li><li>Открытые ступени</li><li>Выбор каркаса</li></ul>
                 <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
                 <a class="btn-card" href="./portfolio.html#otkrytye" id="btn-gallery-openType" aria-label="Открыть примеры работ: лестницы открытого типа">Примеры работ</a>
@@ -442,7 +468,7 @@
         <div class="featured-case__copy">
           <p class="eyebrow">Реализованный проект · Барвиха</p>
           <h3>Дубовая лестница и осветлённое стекло</h3>
-          <p>Усиленный металлокаркас, дубовая отделка без свесов, стеклянное ограждение и деревянный поручень. Фото, видео, состав работ и стоимость проекта.</p>
+          <p>Усиленный металлокаркас, дубовая отделка без свесов, стеклянное ограждение и деревянный поручень. <span class="featured-case__detail">Фото, видео, состав работ и стоимость проекта.</span></p>
           <a href="./lestnitsa-barvikha-dub-steklo.html">Смотреть проект <span aria-hidden="true">↗</span></a>
         </div>
       </article>
@@ -474,7 +500,7 @@
           <span class="portfolio-resource__action">Открыть конструктор <span aria-hidden="true">↗</span></span>
         </a>
         <a class="portfolio-resource" href="./assets/docs/katalog-rabot-drevesny-zamysel.pdf" download="Каталог-работ-Древесный-Замысел.pdf">
-          <span class="portfolio-resource__copy"><strong>Каталог выполненных работ</strong><span>Закрытые и открытые лестницы, обшивка бетона и ограждения. PDF для просмотра и отправки.</span></span>
+          <span class="portfolio-resource__copy"><strong>Каталог выполненных работ</strong><span>Закрытые и открытые лестницы, обшивка бетона и ограждения. <span class="portfolio-resource__format">PDF для просмотра и отправки.</span></span></span>
           <span class="portfolio-resource__action">Скачать PDF <span aria-hidden="true">↓</span></span>
         </a>
       </div>
@@ -485,7 +511,7 @@
           <p>Оценка электросистемы, подбор решений для новой нагрузки и модернизация. Работы выполняем по договору.</p>
         </div>
         <div class="electrical-preview__aside">
-          <p>Выезд мастера <strong>от 7&#8239;000&nbsp;₽</strong></p>
+          <p>Выезд мастера <strong>от 7&#8239;000&nbsp;<span class="electrical-preview__currency">₽</span></strong></p>
           <span class="portfolio-resource__action">Услуги и стоимость <span aria-hidden="true">→</span></span>
         </div>
       </a>
@@ -1386,7 +1412,7 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261201-header"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261204-mobile-v4"></script>
 <script>
   (function(w,d,u){
     var loaded=false;
@@ -1439,31 +1465,8 @@
     catch (_) {}
   })(window,document,'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_1_mxd7ow.js');
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css" />
-<style id="motion-css-fallback">
-  @keyframes motion-lite-rise {
-    from { transform:translate3d(0,9px,0); }
-    to { transform:translate3d(0,0,0); }
-  }
-  .motion-lite .motion-lite-reveal {
-    animation:motion-lite-rise .78s cubic-bezier(.22,.61,.36,1) var(--motion-lite-delay,0s) both;
-  }
-  @media(prefers-reduced-motion:reduce) { .motion-lite .motion-lite-reveal { animation:none !important; } }
-  .motion-css-fallback .motion-css-reveal {
-    opacity:1;
-    transform:translateY(14px);
-    transition:transform .96s cubic-bezier(.22,.61,.36,1);
-  }
-  .motion-css-fallback .motion-css-reveal.motion-css-visible { opacity:1; transform:translateY(0); }
-  .motion-lite.motion-css-fallback .motion-css-reveal { transform:translateY(10px); transition-duration:.78s; }
-  @media (prefers-reduced-motion:reduce) {
-    .motion-css-fallback .motion-css-reveal { opacity:1; transform:none; transition:none; }
-  }
-</style>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
 <script defer src="./assets/js/wood-preview.js?v=20261109-walnut-webp"></script>
 <script defer src="./assets/js/motion-loader.js?v=20261118-loader-v28"></script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261129-woodwork" />
 <script>
   (() => {
     const dialog = document.getElementById('materialPreview');
@@ -1493,7 +1496,6 @@
     });
   })();
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261129-woodwork" />
 
 </body>
 </html>

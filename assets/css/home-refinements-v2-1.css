@@ -334,15 +334,24 @@
     .home-vacancy__photo img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
     @media(max-width:640px) {
       section.home-vacancy { grid-template-columns:minmax(0,1fr); width:calc(100% - 32px); }
+      .home-vacancy .home-vacancy__copy { text-align:center; }
+      .home-vacancy__intro { margin-inline:auto; }
       .home-vacancy__photo { aspect-ratio:2.5/1; }
-      .home-vacancy__actions { margin-top:18px; }
+      .home-vacancy__actions { justify-content:center; margin-top:18px; }
       .home-vacancy__link { width:100%; }
     }
     .portfolio-resource:focus-visible { outline:3px solid #b58a45; outline-offset:3px; }
     @media(hover:hover) and (pointer:fine) {
       .portfolio-resource:hover { border-color:var(--accent-light); box-shadow:0 8px 24px rgba(38,42,35,.08); }
     }
-    @media(max-width:640px) { .portfolio-resources { grid-template-columns:minmax(0,1fr); margin-top:22px; } }
+    @media(max-width:640px) {
+      #products .products-inner { width:calc(100% - 40px); padding-inline:0; }
+      .portfolio-resources { grid-template-columns:minmax(0,1fr); margin-top:22px; }
+      .portfolio-resource__copy strong, .electrical-preview__copy h3 { text-wrap:balance; overflow-wrap:anywhere; }
+      .portfolio-resource__copy > span, .electrical-preview__copy p { text-wrap:pretty; }
+      .portfolio-resource__copy .portfolio-resource__format { display:block; margin-top:8px; color:#755c3f; font-size:12px; font-weight:650; }
+      .electrical-preview__currency { font-size:.68em; }
+    }
     @media(prefers-reduced-motion:reduce) { .portfolio-resource { transition:none; } }
     .product-card { border:1px solid var(--border); border-radius:2px; background:#fffefa; transition:border-color .25s ease,transform .3s ease; }
     .product-card:hover { border-color:#c7b99f; transform:translateY(-3px); }
@@ -556,7 +565,15 @@
   .product-body .btn-card:first-of-type:hover { background:#24362b; }
   .product-body .btn-card:last-of-type { margin-bottom:4px; }
   .product-body .btn-card:focus-visible { outline:3px solid #b58a45; outline-offset:3px; }
-  @media(max-width:600px) { .product-visual { aspect-ratio:16/9; } .product-body { padding:20px; } .product-body h3 { font-size:20px; } .product-fit { margin-bottom:16px; } }
+  @media(max-width:640px) {
+    .product-body { text-align:center; }
+    .product-body p { max-inline-size:42ch; margin:0 auto 14px; text-wrap:pretty; }
+    .product-body__detail { display:block; margin-top:8px; }
+    .product-fit { width:100%; justify-content:center; gap:6px; margin-bottom:12px; }
+    .product-fit li { padding:5px 8px; border-radius:3px; font-size:11px; }
+    .product-body .btn-card { text-align:center; }
+  }
+  @media(max-width:600px) { .product-visual { aspect-ratio:16/9; } .product-body { padding:20px; } .product-body h3 { font-size:20px; } }
   @media(prefers-reduced-motion:reduce) { .product-card,.product-visual img { transition:none; } }
 
 /* id="materials-and-contact-ux" */
