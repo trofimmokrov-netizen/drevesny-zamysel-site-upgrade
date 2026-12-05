@@ -138,6 +138,7 @@
   .cookie-settings-link { display:block; padding:0; border:0; background:none; color:inherit; font:inherit; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .cookie-banner__policy { display:inline; }
   @media(max-width:600px) {
+    .location-org-link,.site-footer .cookie-settings-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; }
     .cookie-banner {
       left:12px!important;
       right:12px!important;
@@ -260,6 +261,10 @@
     .bx-touch .b24-widget-button-position-bottom-right .b24-widget-button-popup,
     .b24-widget-button-wrapper.b24-widget-button-position-bottom-right .b24-widget-button-popup { width: min(158px, calc(100vw - 84px)) !important; max-width: min(158px, calc(100vw - 84px)) !important; right: 60px !important; }
   }
+  @media (max-width: 720px) and (pointer: coarse) {
+    /* Leave room for browser controls that float above the bottom-right corner. */
+    .b24-widget-button-wrapper.b24-widget-button-position-bottom-right { right:calc(72px + env(safe-area-inset-right, 0px)) !important; }
+  }
 
 /* id="mobile-experience-fixes" */
 
@@ -320,7 +325,15 @@
   .featured-case__copy p:not(.eyebrow) { max-width:580px; color:var(--text-secondary); font-size:13px; line-height:1.75; }
   .featured-case__copy>a { display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:16px; color:var(--btn-bg); font-size:12px; font-weight:600; text-decoration:none; }
   .featured-case__copy>a:hover { color:var(--accent); }
-  @media(max-width:600px) { .featured-case { grid-template-columns:1fr; gap:18px; margin:22px 0 14px; padding:14px; } .featured-case__image img { aspect-ratio:4/3; } .featured-case__copy h3 { font-size:27px; } }
+  @media(max-width:640px) {
+    .featured-case { grid-template-columns:minmax(0,1fr); gap:0; margin:22px 0 14px; padding:0; border-radius:3px; }
+    .featured-case__image { border-radius:2px 2px 0 0; }
+    .featured-case__copy { padding:20px clamp(16px,5vw,24px); text-align:center; }
+    .featured-case__copy h3 { font-size:clamp(27px,6.6vw,34px); text-wrap:balance; }
+    .featured-case__copy p:not(.eyebrow) { margin-inline:auto; text-wrap:pretty; }
+    .featured-case__detail { display:block; margin-top:8px; }
+    .featured-case__copy>a { justify-content:center; width:min(100%,220px); padding:8px 12px; border:1px solid var(--border); border-radius:3px; }
+  }
   @media(prefers-reduced-motion:reduce) { .featured-case__image img { transition:none; } }
 
 /* id="mobile-menu-polish" */

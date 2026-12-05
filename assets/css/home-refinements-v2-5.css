@@ -1036,3 +1036,38 @@
   @media (max-width:720px), (pointer:coarse) {
     .contact-controls-in-view .b24-widget-button-wrapper { visibility:hidden !important; pointer-events:none !important; }
   }
+
+  @media (max-width:850px) {
+    #articles .article-card__image { aspect-ratio:16/10; }
+    #articles .article-card__body {
+      align-items:center;
+      padding:clamp(16px,4.6vw,24px);
+      text-align:center;
+    }
+    #articles .article-kicker { margin:0 0 7px; }
+    #articles .article-card h3 {
+      width:auto;
+      max-width:27ch;
+      margin:0 0 10px;
+      font-size:clamp(24px,6.6vw,28px);
+      text-wrap:balance;
+    }
+    #articles .article-lead {
+      width:auto;
+      max-width:42ch;
+      margin:0 0 15px;
+      font-size:14px;
+      line-height:1.55;
+      text-wrap:pretty;
+    }
+    #articles .article-card__action {
+      align-self:center;
+      justify-content:center;
+      min-height:44px;
+      padding:7px 14px;
+      border:1px solid var(--border);
+      border-radius:3px;
+      background:#fffdfa;
+      font-size:13px;
+    }
+  }
