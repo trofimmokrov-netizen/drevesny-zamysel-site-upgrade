@@ -1,0 +1,37 @@
+.blender-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 52px);
+  align-items: center;
+  margin-block: clamp(48px, 8vw, 110px);
+}
+.blender-product [hidden] { display: none; }
+.blender-product__view { min-width: 0; background: #342c27; }
+.blender-product__poster,
+.blender-product__stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.blender-product__stage { position: relative; overflow: hidden; }
+.blender-product__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.blender-product__copy p { margin: 14px 0; }
+.blender-product__copy [role="status"] { min-height: 1.5em; font-size: .88rem; line-height: 1.5; }
+.blender-product__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.blender-product__actions button,
+.blender-product__actions select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.blender-product__actions button { cursor: pointer; }
+.blender-product__actions label { display: inline-flex; gap: 8px; align-items: center; }
+@media (max-width: 780px) {
+  .blender-product { grid-template-columns: minmax(0, 1fr); }
+}

@@ -3,6 +3,13 @@
 
   const counterId = 110344922;
   const consentKey = 'site_cookie_choice';
+  const siteRoot = new URL('../../', document.currentScript.src);
+  const homePaths = [siteRoot.pathname, new URL('index.html', siteRoot).pathname];
+  const configuratorPaths = [
+    'constructor.html',
+    'stoly-iz-epoksidnoy-smoly/configure.html',
+    'stoly-iz-epoksidnoy-smoly/showroom.html'
+  ].map(path => new URL(path, siteRoot).pathname);
 
   function reachGoal(goal) {
     try {
@@ -17,15 +24,20 @@
   }
 
   document.addEventListener('click', (event) => {
-    const control = event.target.closest('a, button');
+    const control = event.target.closest?.('a, button');
     if (!control) return;
+    const destination = control.matches('a[href]') ? new URL(control.href, location.href) : null;
+    const isInternal = destination?.origin === siteRoot.origin
+      && destination.protocol === siteRoot.protocol;
 
     if (control.matches('a[href^="tel:"]')) {
       reachGoal('phone_click');
       return;
     }
 
-    if (control.matches('.location-route-link')) {
+    if (destination?.origin === 'https://yandex.ru'
+      && destination.pathname === '/maps/'
+      && destination.searchParams.has('rtext')) {
       reachGoal('yandex_route_open');
       return;
     }
@@ -45,12 +57,14 @@
       return;
     }
 
-    if (control.matches('a[href*="constructor.html"]')) {
+    if (isInternal && configuratorPaths.includes(destination.pathname)) {
       reachGoal('configurator_open');
       return;
     }
 
-    const isProjectLink = control.matches('a[href="#contact"], a[href="#request-form"]')
+    const opensRequestForm = isInternal && homePaths.includes(destination.pathname)
+      && destination.hash === '#request-form';
+    const isProjectLink = (opensRequestForm || control.matches('a[href="#contact"]'))
       && !control.closest('.site-header, .mobile-menu nav');
     if (control.matches('[data-electrical-contact], [data-project-contact]') || isProjectLink) {
       reachGoal('project_request_open');

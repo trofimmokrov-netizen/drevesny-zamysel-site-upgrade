@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Bitrix24 compiles its form templates in the browser. Restrict where script files can load from. -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' https://mc.yandex.ru https://cdn-ru.bitrix24.ru/b38606320/crm/ https://drevesnyyzamysel.bitrix24.ru/bitrix/js/" />
   <script>
     // Mark constrained phones before styles and the long page body are parsed.
     // This lets the lightweight CSS mode apply from the first render, instead
@@ -37,8 +39,8 @@
   <link rel="canonical" href="https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/" />
 
   <!-- SEO: Title & Description -->
-  <title>Лестницы любой сложности в Москве — Древесный Замысел</title>
-  <meta name="description" content="Лестницы любой сложности под ключ в Москве и Московской области: проектирование, изготовление и монтаж. Также изготавливаем мебель на заказ и столы из слэбов." />
+  <title>Изготовление лестниц на заказ в Москве — Древесный Замысел</title>
+  <meta name="description" content="Изготовление и монтаж лестниц под ключ в Москве и Московской области. Металлокаркас, деревянные ступени и обшивка бетона. Собственная мастерская в Губкино." />
   <meta name="author" content="Древесный Замысел" />
   <meta name="application-name" content="Древесный Замысел" />
   <meta name="apple-mobile-web-app-title" content="Древесный Замысел" />
@@ -47,8 +49,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- OG / Social -->
-  <meta property="og:title" content="Лестницы любой сложности в Москве — Древесный Замысел" />
-  <meta property="og:description" content="Лестницы любой сложности под ключ в Москве и Московской области: проектирование, изготовление и монтаж. Также изготавливаем мебель на заказ и столы из слэбов." />
+  <meta property="og:title" content="Изготовление лестниц на заказ в Москве — Древесный Замысел" />
+  <meta property="og:description" content="Изготовление и монтаж лестниц под ключ в Москве и Московской области. Металлокаркас, деревянные ступени и обшивка бетона. Собственная мастерская в Губкино." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/" />
   <meta property="og:site_name" content="Древесный Замысел" />
@@ -59,8 +61,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Лестницы любой сложности — Древесный Замысел" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Лестницы любой сложности в Москве — Древесный Замысел" />
-  <meta name="twitter:description" content="Лестницы любой сложности под ключ в Москве и Московской области: проектирование, изготовление и монтаж. Также изготавливаем мебель на заказ и столы из слэбов." />
+  <meta name="twitter:title" content="Изготовление лестниц на заказ в Москве — Древесный Замысел" />
+  <meta name="twitter:description" content="Изготовление и монтаж лестниц под ключ в Москве и Московской области. Металлокаркас, деревянные ступени и обшивка бетона. Собственная мастерская в Губкино." />
   <meta name="twitter:image" content="https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/assets/images/social-preview.jpg" />
 
 
@@ -118,6 +120,7 @@
         "name": "Услуги и изделия мастерской",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Изготовление лестниц любой сложности" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/obshivka-betonnyh-lestnits/#service" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Изготовление мебели на заказ" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Изготовление деревянных элементов интерьера на заказ" } },
           { "@type": "Offer", "itemOffered": { "@id": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/elektrosnabzhenie/#service" } },
@@ -147,8 +150,8 @@
   <!-- Fetch the small interaction layer early, then apply it after page styles
        so hover, focus and active feedback wins the cascade without a late fetch. -->
   <link rel="preload" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" as="style" />
-  <script src="./assets/js/yandex-metrika-consent.js?v=20261106-counter-110344922" defer></script>
-  <script src="./assets/js/yandex-metrika-goals.js?v=20261125-goals-v3" defer></script>
+  <script src="./assets/js/yandex-metrika-consent.js?v=20261205-consent" defer></script>
+  <script src="./assets/js/yandex-metrika-goals.js?v=20261205-goals" defer></script>
   <style id="early-mobile-compositing">
     /* Apply before the first mobile paint; the interaction stylesheet is
        fetched above and applied at the end to preserve its intended cascade. */
@@ -189,7 +192,7 @@
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
 
-  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261205-mobile-cards" />
+  <link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261205-workshop-photo" />
   <style id="motion-css-fallback">
   @keyframes motion-lite-rise {
     from { transform:translate3d(0,9px,0); }
@@ -235,7 +238,7 @@
     <a href="#training">Обучение</a>
     <a href="#articles">Статьи</a>
     <a href="./elektrosnabzhenie/">Электроснабжение</a>
-    <a href="./vakansii/index.html">Вакансии</a>
+    <a href="./vakansii/">Вакансии</a>
     <a href="#contact">Контакты</a>
   </nav>
 
@@ -259,7 +262,7 @@
       <a href="mailto:drevesnyzamysel@mail.ru" class="header-address">drevesnyzamysel@mail.ru</a>
     </div>
 
-    <a href="#contact" class="header-cta btn-primary">Обсудить проект</a>
+    <a href="#contact" class="header-cta btn-primary" data-project-contact>Обсудить проект</a>
 
     <!-- Burger Button -->
     <button class="burger-btn" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
@@ -277,13 +280,14 @@
     <a href="#why">О нас</a>
     <a href="#products">Каталог</a>
     <a class="mobile-nav-configurator" href="./constructor.html" aria-label="Открыть 3D-конструктор лестницы">Собрать лестницу в 3D <span aria-hidden="true">↗</span></a>
+    <a href="./zamer-lestnitsy/">Замер лестницы</a>
     <a href="#work-examples">Работы</a>
     <a href="#materials">Материалы</a>
     <a href="#process">Процесс</a>
     <a href="#training">Обучение</a>
     <a href="#articles">Статьи</a>
     <a href="./elektrosnabzhenie/">Электроснабжение</a>
-    <a href="./vakansii/index.html">Вакансии</a>
+    <a href="./vakansii/">Вакансии</a>
     <a href="#contact">Контакты</a>
   </nav>
   <div class="mobile-nav-bottom">
@@ -300,7 +304,7 @@
     </div>
     <a href="tel:+74952751423" class="header-phone">+7 (495) 275-14-23</a>
     <a href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" class="header-address-mobile" target="_blank" rel="noopener noreferrer" aria-label="Построить маршрут до мастерской в Яндекс Картах">г. Москва, дер. Губкино, 78 соор 5<br>10:00 - 19:00</a>
-    <a href="#contact" class="btn-primary mobile-cta">Обсудить проект</a>
+    <a href="#contact" class="btn-primary mobile-cta" data-project-contact>Обсудить проект</a>
   </div>
 </div>
 
@@ -312,11 +316,11 @@
       <h1 class="hero-title">Лестницы<br>любой<br>сложности</h1>
       <p class="hero-achievement">Успешно Выполнено более 1000 объектов</p>
       <p class="hero-sub hero-sub-1">Мы предоставляем возможность людям комфортно и безопасно подниматься выше!</p>
-      <p class="hero-sub hero-sub-2">Проектируем, изготавливаем на собственном производстве и монтируем лестницы для дома и коммерческих пространств любой сложности.</p>
+      <p class="hero-sub hero-sub-2">Изготавливаем лестницы на заказ для домов и коммерческих помещений в Москве и области. Проектируем в своей мастерской и монтируем на объекте.</p>
       <div class="hero-tags" aria-label="Виды работ">
         <a href="#products" class="hero-tag">Открытый тип</a>
         <a href="#products" class="hero-tag">Закрытый тип</a>
-        <a href="#products" class="hero-tag">Обшивка бетона</a>
+        <a href="./obshivka-betonnyh-lestnits/" class="hero-tag">Обшивка бетона</a>
         <a href="#products" class="hero-tag">Деревянные изделия</a>
       </div>
       <div class="hero-cta-row">
@@ -480,10 +484,12 @@
           <p>В стоимость входят проектирование, изготовление и монтаж.</p>
           <p>Конструкцию, материалы и комплектацию подбираем под ваш проект.</p>
           <p>Точную стоимость рассчитаем после замера.</p>
+          <p><a href="./zamer-lestnitsy/">Замер лестницы</a></p>
+          <p><a href="./articles/stoimost-lestnicy/">Что входит в смету лестницы</a></p>
         </div>
       </div>
 
-      <a class="epoxy-project-link" href="./stoly-iz-epoksidnoy-smoly/index.html" aria-labelledby="epoxy-project-title epoxy-project-action">
+      <a class="epoxy-project-link" href="./stoly-iz-epoksidnoy-smoly/" aria-labelledby="epoxy-project-title epoxy-project-action">
         <span class="epoxy-project-link__media">
           <img class="epoxy-project-link__image" src="./stoly-iz-epoksidnoy-smoly/assets/images/table-room.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
         </span>
@@ -496,7 +502,7 @@
 
       <div class="portfolio-resources">
         <a class="portfolio-resource builder-entry" href="./constructor.html">
-          <span class="portfolio-resource__copy"><strong>3D-конструктор лестницы</strong><span>Задайте форму и размеры лестницы, выберите каркас и породу древесины.</span></span>
+          <span class="portfolio-resource__copy"><strong>3D-конструктор лестниц</strong><span>Задайте форму и размеры лестницы, выберите каркас и породу древесины.</span></span>
           <span class="portfolio-resource__action">Открыть конструктор <span aria-hidden="true">↗</span></span>
         </a>
         <a class="portfolio-resource" href="./assets/docs/katalog-rabot-drevesny-zamysel.pdf" download="Каталог-работ-Древесный-Замысел.pdf">
@@ -539,8 +545,8 @@
           <p>В коротком ролике видны деревянные ступени, ограждение и то, как дневной свет проходит через открытый марш. Расскажите о вашем проёме, и мы подберём конструкцию под планировку дома.</p>
           <div class="home-project-film__links">
             <a class="portfolio-resource__action" href="#request-form">Рассчитать лестницу</a>
-            <a href="./portfolio-media/index.html">Все фото и видео <span aria-hidden="true">→</span></a>
-            <a href="./articles/zayavka-na-raschet-lestnicy/index.html">Что отправить для расчёта</a>
+            <a href="./portfolio-media/">Все фото и видео <span aria-hidden="true">→</span></a>
+            <a href="./articles/zayavka-na-raschet-lestnicy/">Что отправить для расчёта</a>
           </div>
         </div>
         <details class="home-project-film__player">
@@ -550,7 +556,7 @@
             <span class="home-project-film__collapse">Свернуть видео</span>
           </summary>
           <video src="./assets/media/portfolio/prohod-vdol-otkrytoy-lestnitsy.mp4" width="540" height="960" controls playsinline preload="none" aria-label="Открытая лестница у большого окна">
-            <a href="./portfolio-media/prohod-vdol-otkrytoy-lestnitsy/index.html">Открыть страницу видео</a>
+            <a href="./portfolio-media/prohod-vdol-otkrytoy-lestnitsy/">Открыть страницу видео</a>
           </video>
         </details>
         <dialog class="home-project-film__dialog" aria-labelledby="home-project-film-dialog-title">
@@ -867,12 +873,12 @@
           </a>
         </article>
         <article class="article-card">
-          <a class="article-card__link" href="./articles/podsvetka-stupeney/" aria-labelledby="teaser-podsvetka-stupeney">
-            <img class="article-card__image" src="./assets/images/projects/barvikha/lestnitsa-barvikha-understair-lighting-04.webp" width="940" height="1254" alt="" loading="lazy" decoding="async">
+          <a class="article-card__link" href="./articles/umnaya-podsvetka-i-prokladka-kabelya/" aria-labelledby="teaser-umnaya-podsvetka">
+            <img class="article-card__image" src="./assets/images/portfolio/branded/umnaya-podsvetka/thumbs/podsvetka-v-nishe-shkafa.webp" width="720" height="360" alt="" loading="lazy" decoding="async">
             <div class="article-card__body">
-              <p class="article-kicker">Освещение</p>
-              <h3 id="teaser-podsvetka-stupeney">Какие варианты подсветки ступеней можно предусмотреть?</h3>
-              <p class="article-lead">Светильники можно разместить в стене, под ступенью или в других элементах. Проводку и управление лучше предусмотреть заранее.</p>
+              <p class="article-kicker">Электроснабжение</p>
+              <h3 id="teaser-umnaya-podsvetka">Умная подсветка и прокладка кабеля</h3>
+              <p class="article-lead">Подсветка мебели и лестниц. Прокладка кабеля в труднодоступных местах от 7&#8239;000&nbsp;₽.</p>
               <span class="article-card__action">Читать статью <span aria-hidden="true">→</span></span>
             </div>
           </a>
@@ -1079,8 +1085,8 @@
         <a class="location-org-link" href="https://yandex.ru/maps/213/moscow/?ll=37.463871%2C55.532402&amp;mode=poi&amp;poi%5Bpoint%5D=37.463958%2C55.532426&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D137748761398&amp;z=18.81" target="_blank" rel="noopener noreferrer">Открыть карточку мастерской на карте</a>
       </div>
       <a class="location-map-preview" href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" target="_blank" rel="noopener noreferrer" aria-label="Построить маршрут до мастерской в Яндекс Картах">
-        <iframe data-src="https://yandex.ru/map-widget/v1/?um=constructor%3A3b21518626f7554839f286853f774f6ad5ae718ef8525c85d8d5b15a4008a551&amp;source=constructor" title="Расположение мастерской «Древесный Замысел» на Яндекс Картах" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
-        <span class="location-map-hint" aria-hidden="true">Встроенная карта загрузится после разрешения внешних сервисов. Маршрут доступен по кнопке выше.</span>
+        <img src="./assets/images/route/06-facade.webp" width="720" height="1280" alt="Вход в мастерскую со стороны синего фасада" loading="lazy" decoding="async">
+        <span class="location-map-hint" aria-hidden="true">Открыть маршрут в Яндекс Картах ↗</span>
       </a>
     </div>
   </section>
@@ -1327,7 +1333,7 @@
       <p class="home-vacancy__intro">Изготовление деревянных лестниц в Губкино и монтаж на объектах в Москве и области.</p>
       <div class="home-vacancy__actions">
         <p class="home-vacancy__pay">Оплата <strong>от 150 000 ₽</strong></p>
-        <a class="home-vacancy__link" href="./vakansii/index.html">Смотреть вакансию <span aria-hidden="true">→</span></a>
+        <a class="home-vacancy__link" href="./vakansii/">Смотреть вакансию <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="home-vacancy__photo">
@@ -1353,6 +1359,7 @@
   <div class="footer-contact">
     <a class="footer-phone" href="tel:+74952751423">+7 (495) 275-14-23</a>
     <a class="footer-email" href="mailto:drevesnyzamysel@mail.ru">drevesnyzamysel@mail.ru</a>
+    <a href="./kak-proyti/">Контакты мастерской</a>
     <a id="confPol" href="./privacy.html">Политика обработки персональных данных</a>
     <button class="cookie-settings-link" id="cookieSettingsButton" type="button">Настройки cookie</button>
   </div>
@@ -1361,7 +1368,7 @@
       <div class="cookie-banner" id="cookieBanner" role="region" aria-live="polite" aria-label="Уведомление об использовании cookie">
   <div class="cookie-banner__text">
     <strong>Настройки cookie и внешних сервисов</strong>
-    Чат Битрикс24, Яндекс Карты и Метрика включаются только после разрешения. Форма заявки работает отдельно; согласие на обработку данных оформляется в форме. <a class="cookie-banner__policy" href="./privacy.html">Политика обработки данных</a>.
+    Чат Битрикс24 и Метрика включаются только после разрешения. Форма заявки работает отдельно, согласие на обработку данных оформляется в форме. <a class="cookie-banner__policy" href="./privacy.html">Политика обработки данных</a>.
   </div>
   <button class="cookie-banner__reject" id="cookieRejectButton" type="button">Отклонить необязательные</button>
   <button class="cookie-banner__accept" id="cookieAcceptButton" type="button">Разрешить сервисы</button>
@@ -1412,42 +1419,13 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261204-mobile-v4"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261205-cable"></script>
 <script>
   (function(w,d,u){
     var loaded=false;
     function loadOptionalServices(){
       if(loaded)return;
       loaded=true;
-      var map=d.querySelector('.location-map-preview iframe[data-src]');
-      if(map){
-        var mapPreview=map.closest('.location-map-preview');
-        var loadMap=function(){
-          if(!map.dataset.src)return;
-          map.src=map.dataset.src;
-          map.removeAttribute('data-src');
-        };
-        if(mapPreview&&'IntersectionObserver' in w){
-          var mapObserver=new IntersectionObserver(function(entries,observer){
-            if(!entries.some(function(entry){return entry.isIntersecting;}))return;
-            loadMap();
-            observer.disconnect();
-          },{rootMargin:'320px 0px',threshold:0.01});
-          mapObserver.observe(mapPreview);
-        }else if(mapPreview){
-          var checkMapDistance=function(){
-            if(mapPreview.getBoundingClientRect().top>w.innerHeight+320)return;
-            loadMap();
-            w.removeEventListener('scroll',checkMapDistance);
-            w.removeEventListener('resize',checkMapDistance);
-          };
-          w.addEventListener('scroll',checkMapDistance,{passive:true});
-          w.addEventListener('resize',checkMapDistance,{passive:true});
-          checkMapDistance();
-        }else{
-          loadMap();
-        }
-      }
       // Keep the chat available while letting the first screen render before
       // the third-party widget adds its scripts, styles and floating UI.
       var loadChat=function(){

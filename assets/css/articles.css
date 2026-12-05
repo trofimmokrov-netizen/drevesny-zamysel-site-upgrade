@@ -13,9 +13,11 @@ body { margin:0; background:#f7f5f0; }
 .article-table-page .article-deck { margin-inline:auto; }
 .article-kicker { color:#9b7950; font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:16px; }
 .article-header h1 { font:400 clamp(38px,6vw,70px)/1.02 'Cormorant Garamond',Georgia,serif; letter-spacing:-.025em; color:#252722; margin:0 0 18px; }
+.article-header--balanced h1 { text-wrap:balance; }
 .article-deck { max-width:720px; color:#6e6a62; font-size:17px; line-height:1.75; }
 .article-meta { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:22px; color:#878176; font-size:12px; }
 .article-cover { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; background:#e9e4db; display:block; margin:30px 0 42px; }
+.article-cover--focus-left { object-position:20% center; }
 .article-layout { display:grid; grid-template-columns:minmax(0,720px) minmax(220px,1fr); gap:64px; align-items:start; }
 .article-body { color:#4d4a44; font-size:16px; line-height:1.9; }
 .article-body h2 { margin:34px 0 12px; color:#30352e; font:400 34px/1.15 'Cormorant Garamond',Georgia,serif; }
@@ -39,6 +41,15 @@ body { margin:0; background:#f7f5f0; }
 .article-section h2,.article-checklist h2,.article-faq h2,.article-related h2 { margin:34px 0 12px; color:#30352e; font:400 34px/1.15 'Cormorant Garamond',Georgia,serif; }
 .article-section p { margin:0; }
 .article-section p + p { margin-top:1em; }
+.article-media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:22px; }
+.article-media { min-width:0; margin:0; border:1px solid #e2ddd3; background:#fffdfa; }
+.article-media--video { max-width:306px; margin:22px auto 0; }
+.article-media a { display:block; }
+.article-media img,.article-media video { display:block; width:100%; height:auto; background:#e9e4db; }
+.article-media figcaption { padding:10px 12px 12px; color:#6e6a62; font-size:13px; line-height:1.55; }
+.article-media-grid + .article-media { margin-top:16px; }
+.article-section .article-media + .article-table-link { margin-top:12px; }
+@media(max-width:480px) { .article-media-grid { grid-template-columns:minmax(0,1fr); } }
 .article-checklist { margin:38px 0; padding:24px 28px; background:#eeebe4; }
 .article-checklist h2 { margin:0 0 14px; }
 .article-checklist ul { margin:0; padding-left:20px; }

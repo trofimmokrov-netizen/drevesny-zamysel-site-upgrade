@@ -187,7 +187,10 @@
   const entryServiceTitles = new Map([
     ['electrical', 'Электроснабжение'],
     ['lighting', 'Подсветка лестницы'],
-    ['epoxy', 'Стол из эпоксидной смолы']
+    ['cable', 'Прокладка кабеля'],
+    ['epoxy', 'Стол из эпоксидной смолы'],
+    ['cladding', 'Обшивка бетонной лестницы'],
+    ['measurement', 'Замер лестницы']
   ]);
   if (incomingStairConfig) {
     window.setSiteLeadInterest?.('Расчёт лестницы');

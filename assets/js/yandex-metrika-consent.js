@@ -5,6 +5,13 @@
 
   function enableYandexMetrika() {
     if (initialized || typeof window.ym === 'function') return;
+
+    try {
+      if (localStorage.getItem(consentKey) !== 'accepted') return;
+    } catch (_) {
+      return;
+    }
+
     initialized = true;
 
     (function (m, e, t, r, i, k, a) {
@@ -34,9 +41,5 @@
 
   window.enableYandexMetrika = enableYandexMetrika;
 
-  try {
-    if (localStorage.getItem(consentKey) === 'accepted') enableYandexMetrika();
-  } catch (_) {
-    // Analytics stays disabled when the visitor's consent choice cannot be read.
-  }
+  enableYandexMetrika();
 })();

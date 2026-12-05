@@ -1,0 +1,104 @@
+.article-cover.cladding-cover {
+  aspect-ratio: 16 / 9;
+  object-position: center 26%;
+}
+
+.cladding-gallery,
+.cladding-video-lead {
+  scroll-margin-block-start: 24px;
+}
+
+.cladding-grid,
+.cladding-video-lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 22px);
+}
+
+.cladding-grid {
+  margin-block-start: 20px;
+}
+
+.cladding-photo,
+.cladding-film {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #e2ddd3;
+  border-radius: 4px;
+  background: #fffdfa;
+}
+
+.cladding-photo a {
+  display: block;
+}
+
+.cladding-photo img,
+.cladding-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px 3px 0 0;
+}
+
+.cladding-film video {
+  max-height: 480px;
+  max-height: min(64svh, 480px);
+  object-fit: contain;
+  background: #202c24;
+}
+
+.cladding-photo figcaption,
+.cladding-film figcaption {
+  padding: 10px 13px;
+  color: #4d554c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cladding-video-lead {
+  align-items: center;
+  margin-block-start: 26px;
+  padding: clamp(16px, 3vw, 26px);
+  border-radius: 4px;
+  background: #26392f;
+  color: #fffdfa;
+}
+
+.cladding-video-lead h3 {
+  margin: 0 0 10px;
+  color: inherit;
+  font: 400 clamp(27px, 4vw, 36px)/1.1 'Cormorant Garamond', Georgia, serif;
+  text-wrap: balance;
+}
+
+.cladding-video-lead p {
+  color: #f0ede4;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.cladding-details {
+  margin-block-start: 16px;
+  border-top: 1px solid #e2ddd3;
+}
+
+.cladding-details summary {
+  padding-block: 12px;
+  color: #344638;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cladding-photo a:focus-visible,
+.cladding-details summary:focus-visible {
+  outline: 2px solid #9a7447;
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .cladding-grid,
+  .cladding-video-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

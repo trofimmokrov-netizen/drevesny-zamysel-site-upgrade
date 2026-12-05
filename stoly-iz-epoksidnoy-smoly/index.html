@@ -53,8 +53,10 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
 <link rel="stylesheet" href="../assets/css/cookie-consent.css?v=20261202-settings">
 <link rel="stylesheet" href="workshop-theme.css?v=20261129-stoly">
 <link rel="stylesheet" href="sales-page.css?v=20261204-mobile-seo-v4">
-<script defer src="../assets/js/yandex-metrika-consent.js?v=20261106-counter-110344922"></script>
-<script defer src="../assets/js/yandex-metrika-goals.js?v=20261125-goals-v3"></script>
+<link rel="stylesheet" href="../assets/css/blender-product.css?v=20261206">
+<script type="module" src="../assets/js/blender-product-viewer.js?v=20261206"></script>
+<script defer src="../assets/js/yandex-metrika-consent.js?v=20261205-consent"></script>
+<script defer src="../assets/js/yandex-metrika-goals.js?v=20261205-goals"></script>
 <script defer src="../assets/js/cookie-consent-ui.js?v=20261202-settings" data-services="analytics"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/stoly-iz-epoksidnoy-smoly/#page", "url": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/stoly-iz-epoksidnoy-smoly/", "name": "Столы из эпоксидной смолы на заказ — Древесный Замысел", "description": "Авторские столы из дерева и эпоксидной смолы на заказ в Москве и Московской области. Коллекция работ, конструктор и 3D-визуализатор в интерьере.", "inLanguage": "ru", "isPartOf": {"@id": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/#website"}, "about": {"@id": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/#workshop"}, "primaryImageOfPage": "https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/stoly-iz-epoksidnoy-smoly/assets/images/table-room.webp"}</script>
 </head>
@@ -165,6 +167,31 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
     <div class="table-section-actions"><a class="table-sales-button" href="configure.html?item=custom">Выбрать параметры в 3D <span aria-hidden="true">→</span></a><a class="table-sales-text-link" href="showroom.html">Примерить стол в комнате</a></div>
   </div>
 </section>
+<section class="section-shell blender-product" id="river-table-3d" aria-labelledby="river-table-3d-title" data-blender-viewer="../assets/models/blender/river-table.glb">
+  <div class="blender-product__view">
+    <img class="blender-product__poster" data-blender-poster src="../assets/images/blender/river-table.webp" width="1440" height="960" loading="lazy" decoding="async" alt="3D-визуализация обеденного стола из ореха с глубокой синей заливкой и стальным подстольем">
+    <div class="blender-product__stage" data-blender-stage hidden></div>
+  </div>
+  <div class="blender-product__copy">
+    <h2 class="heading" id="river-table-3d-title">Стол-река <em>в 3D</em></h2>
+    <p>Поверните стол, чтобы рассмотреть живую кромку ореха, заливку и стальное основание. Это визуализация варианта на заказ.</p>
+    <button class="btn" type="button" data-blender-start hidden>Открыть 3D-модель</button>
+    <div class="blender-product__actions" data-blender-controls hidden>
+      <button type="button" data-blender-move="left" aria-label="Повернуть влево">←</button>
+      <button type="button" data-blender-move="right" aria-label="Повернуть вправо">→</button>
+      <button type="button" data-blender-move="reset">Исходный вид</button>
+      <label>Дерево
+        <select data-blender-wood>
+          <option value="walnut">Орех</option>
+          <option value="golden">Светлее</option>
+          <option value="smoked">Темнее</option>
+        </select>
+      </label>
+    </div>
+    <p data-blender-status role="status"></p>
+  </div>
+</section>
+
 <section class="table-types" aria-labelledby="table-types-title">
   <div class="section-shell table-types-layout">
     <div class="table-section-intro"><h2 class="heading" id="table-types-title">Какой стол <em>подойдёт вам</em></h2><p>При индивидуальном заказе пропорции, древесину и расположение заливки можно согласовать с интерьером до изготовления.</p></div>
