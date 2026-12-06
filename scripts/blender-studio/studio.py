@@ -21,13 +21,17 @@ ASSETS = {
     "monokosour": "monocosour",
     "cantilever": "cantilever",
     "river-table": "river_table",
+    "spiral": "spiral",
+    "stringers": "stringers",
+    "concrete-cladding": "concrete_cladding",
+    "wood-finishes": "wood_finishes",
 }
-TASKS = ("scene", "stills", "animation", "model", "cutout")
+TASKS = ("scene", "stills", "animation", "model", "cutout", "textures")
 
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--asset", choices=("all", *ASSETS), default="all")
+    parser.add_argument("--asset", choices=("all", *ASSETS), nargs="+", default=("all",))
     parser.add_argument("--private-dir", type=Path, required=True,
                         help="Directory outside the website for .blend files and render frames.")
     parser.add_argument("--config", type=Path, help="JSON file keyed by asset name.")
@@ -35,6 +39,7 @@ def parse_arguments():
     parser.add_argument("--engine", choices=("cycles", "eevee"), default="cycles")
     parser.add_argument("--device", choices=("cpu", "cuda", "optix"), default="cpu")
     parser.add_argument("--quality", choices=("preview", "web"), default="web")
+    parser.add_argument("--samples", type=int, help="Override the render sample count.")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
@@ -112,7 +117,10 @@ def stage(asset, design):
     direction = (Vector(design["camera"]) - target).normalized()
     side = Vector((-direction.y, direction.x, 0)).normalized()
     front = Vector((direction.x, direction.y, 0)).normalized()
-    key_power = {"monokosour": 1160, "cantilever": 540, "river-table": 820}[asset]
+    key_power = {
+        "monokosour": 1160, "cantilever": 540, "river-table": 820,
+        "spiral": 1050, "stringers": 1120, "concrete-cladding": 1020, "wood-finishes": 660,
+    }[asset]
     area_light(stage_collection, "Key | large warm window",
                target + 3 * front + 2.4 * side + Vector((0, 0, 4.0)), target,
                key_power, (1.0, 0.85, 0.70), 4.2, 3.2)
@@ -208,7 +216,7 @@ def make_stills(asset, design, scene, directory, arguments):
         "cantilever": (-0.10, -0.15, -0.10),
         "river-table": (0.02, 0.10, 0.24),
     }
-    offset = Vector(design.get("detail_offset", offsets[asset]))
+    offset = Vector(design.get("detail_offset", offsets.get(asset, (0, 0, 0))))
     camera.location += offset
     if asset == "river-table":
         camera.location.z += 1.2
@@ -256,11 +264,12 @@ def build_asset(asset, config, arguments):
     scene = bpy.context.scene
     if asset == "monokosour":
         config = {"render_aspect": 1.5, **config}
-    design = importlib.import_module(ASSETS[asset]).build(config)
+    module = importlib.import_module(ASSETS[asset])
+    design = module.build(config)
     backdrop = stage(asset, design)
     preview = arguments.quality == "preview"
     dimensions = (690, 460) if preview else (1440, 960)
-    configure_render(scene, arguments.engine, dimensions, 16 if preview else 36)
+    configure_render(scene, arguments.engine, dimensions, arguments.samples or (16 if preview else 36))
     configure_device(scene, arguments)
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = str(arguments.private_dir / "renders" / f"{asset}-")
@@ -286,13 +295,22 @@ def build_asset(asset, config, arguments):
         scene.render.film_transparent = True
         configure_render(scene, arguments.engine, (960, 640), 40)
         render_still(scene, images / f"{asset}-cutout.png", arguments.ffmpeg)
+    if "textures" in arguments.tasks and asset == "wood-finishes":
+        textures = module.export_textures(config, work / "textures")
+        if not preview:
+            samples = images / "wood"
+            samples.mkdir(parents=True, exist_ok=True)
+            for maps in textures.values():
+                for path in maps.values():
+                    if path.name.endswith("-base-color.webp"):
+                        (samples / path.name).write_bytes(path.read_bytes())
     if design.get("animation") and "animation" in arguments.tasks:
         from assembly import render_assembly
 
         videos = work if preview else SITE / "assets" / "media" / "blender"
         render_assembly(scene, videos / f"{asset}-assembly.mp4", arguments.ffmpeg,
                         design["animation_range"], dimensions=(384, 256) if preview else (720, 480),
-                        frame_step=4 if preview else 2)
+                        frame_step=4 if preview else 1)
     print(f"STUDIO FINISHED {asset}", flush=True)
 
 
@@ -301,12 +319,14 @@ def main():
     arguments.private_dir = arguments.private_dir.resolve()
     if arguments.private_dir == SITE or arguments.private_dir.is_relative_to(SITE):
         raise ValueError("The private Blender directory must be outside the website.")
+    if arguments.samples is not None and not 1 <= arguments.samples <= 1024:
+        raise ValueError("Render samples must be between 1 and 1024.")
     if os.name == "nt" and arguments.ffmpeg != "ffmpeg":
         arguments.ffmpeg = str(Path(arguments.ffmpeg).resolve(strict=True))
     projects = json.loads(arguments.config.read_text(encoding="utf-8-sig")) if arguments.config else {}
     if not isinstance(projects, dict) or set(projects) - set(ASSETS):
         raise ValueError("Expected configuration keyed by asset name.")
-    assets = ASSETS if arguments.asset == "all" else (arguments.asset,)
+    assets = ASSETS if "all" in arguments.asset else dict.fromkeys(arguments.asset)
     for asset in assets:
         config = projects.get(asset, {})
         if not isinstance(config, dict):

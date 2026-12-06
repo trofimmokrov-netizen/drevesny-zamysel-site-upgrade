@@ -42,6 +42,7 @@ body { margin:0; background:#f7f5f0; }
 .article-section p { margin:0; }
 .article-section p + p { margin-top:1em; }
 .article-media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:22px; }
+.article-media-grid--swatches { grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 12px 12px; }
 .article-media { min-width:0; margin:0; border:1px solid #e2ddd3; background:#fffdfa; }
 .article-media--video { max-width:306px; margin:22px auto 0; }
 .article-media a { display:block; }
@@ -50,6 +51,7 @@ body { margin:0; background:#f7f5f0; }
 .article-media-grid + .article-media { margin-top:16px; }
 .article-section .article-media + .article-table-link { margin-top:12px; }
 @media(max-width:480px) { .article-media-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:560px) { .article-media-grid--swatches { grid-template-columns:minmax(0,1fr); } }
 .article-checklist { margin:38px 0; padding:24px 28px; background:#eeebe4; }
 .article-checklist h2 { margin:0 0 14px; }
 .article-checklist ul { margin:0; padding-left:20px; }

@@ -179,12 +179,14 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
     <div class="blender-product__actions" data-blender-controls hidden>
       <button type="button" data-blender-move="left" aria-label="Повернуть влево">←</button>
       <button type="button" data-blender-move="right" aria-label="Повернуть вправо">→</button>
+      <button type="button" data-blender-move="closer" aria-label="Приблизить">＋</button>
+      <button type="button" data-blender-move="farther" aria-label="Отдалить">−</button>
       <button type="button" data-blender-move="reset">Исходный вид</button>
       <label>Дерево
         <select data-blender-wood>
           <option value="walnut">Орех</option>
-          <option value="golden">Светлее</option>
-          <option value="smoked">Темнее</option>
+          <option value="golden" data-texture="../assets/images/blender/wood/natural-oak-base-color.webp">Натуральный дуб</option>
+          <option value="smoked" data-texture="../assets/images/blender/wood/smoked-oak-base-color.webp">Копчёный дуб</option>
         </select>
       </label>
     </div>

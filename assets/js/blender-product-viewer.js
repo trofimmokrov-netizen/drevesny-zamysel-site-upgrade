@@ -45,7 +45,7 @@ if (preview) {
       const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
       if (!Number.isFinite(radius) || radius <= 0) throw new Error('Empty model');
       const viewingCamera = new THREE.PerspectiveCamera(36, 1, 0.025, radius * 24);
-      viewingCamera.position.copy(center).add(new THREE.Vector3(2.45, 1.9, 2.55).normalize().multiplyScalar(radius * 3.75));
+      viewingCamera.position.copy(center).add(new THREE.Vector3(2.45, 1.9, 2.55).normalize().multiplyScalar(radius * 2.95));
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', 'Интерактивная модель стола из дерева и эпоксидной смолы');
       target.replaceChildren(canvas);
@@ -76,20 +76,46 @@ if (preview) {
         const surfaces = Array.isArray(object.material) ? object.material : [object.material];
         for (const material of surfaces) {
           if (material?.name.startsWith('Wood') && !wood.has(material)) {
-            wood.set(material, material.color.clone());
+            wood.set(material, material.map);
           }
         }
       });
       const woodChoice = preview.querySelector('[data-blender-wood]');
       woodChoice.value = 'walnut';
       woodChoice.disabled = wood.size === 0;
-      woodChoice.addEventListener('change', () => {
-        for (const [material, original] of wood) {
-          material.color.copy(original);
-          if (woodChoice.value === 'golden') material.color.multiply(new THREE.Color(1.22, 1.12, 0.89));
-          if (woodChoice.value === 'smoked') material.color.multiply(new THREE.Color(0.61, 0.56, 0.52));
+      const grainCache = new Map();
+      const textureLoader = new THREE.TextureLoader();
+      let activeFinish = 'walnut';
+      woodChoice.addEventListener('change', async () => {
+        const choice = woodChoice.value;
+        const grainUrl = woodChoice.selectedOptions[0].dataset.texture;
+        woodChoice.disabled = true;
+        try {
+          let grain = grainCache.get(choice);
+          if (grainUrl && !grain) {
+            grain = await textureLoader.loadAsync(new URL(grainUrl, document.baseURI).href);
+            if (listeners.signal.aborted) {
+              grain.dispose();
+              return;
+            }
+            grain.colorSpace = THREE.SRGBColorSpace;
+            grain.flipY = false;
+            grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
+            grainCache.set(choice, grain);
+          }
+          for (const [material, original] of wood) {
+            material.map = grain ?? original;
+            material.needsUpdate = true;
+          }
+          activeFinish = choice;
+          draw();
+        } catch (error) {
+          woodChoice.value = activeFinish;
+          status.textContent = 'Не удалось загрузить текстуру. Показана прежняя отделка.';
+          console.warn('Wood texture could not be opened', error);
+        } finally {
+          woodChoice.disabled = false;
         }
-        draw();
       }, { signal: listeners.signal });
 
       controlsPanel.addEventListener('click', event => {
@@ -100,14 +126,20 @@ if (preview) {
           return;
         }
         const offset = viewingCamera.position.clone().sub(center);
-        const angle = movement === 'left' ? -Math.PI / 8 : Math.PI / 8;
-        offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+        if (movement === 'closer' || movement === 'farther') {
+          const factor = movement === 'closer' ? 0.83 : 1.2;
+          offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, orbit.minDistance, orbit.maxDistance));
+        } else {
+          const angle = movement === 'left' ? -Math.PI / 8 : Math.PI / 8;
+          offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+        }
         viewingCamera.position.copy(center).add(offset);
         orbit.update();
       }, { signal: listeners.signal });
 
       const fallback = () => {
         listeners.abort();
+        for (const texture of grainCache.values()) texture.dispose();
         renderer.dispose();
         target.hidden = true;
         controlsPanel.hidden = true;
@@ -135,6 +167,10 @@ if (preview) {
     } catch (error) {
       listeners.abort();
       renderer?.dispose();
+      target.hidden = true;
+      controlsPanel.hidden = true;
+      poster.hidden = false;
+      start.hidden = false;
       start.disabled = false;
       status.textContent = '3D-просмотр недоступен. Можно рассмотреть стол на визуализации.';
       console.warn('Product model could not be opened', error);
