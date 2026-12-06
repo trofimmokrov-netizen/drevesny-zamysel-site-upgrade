@@ -245,7 +245,7 @@ a { color: inherit; text-underline-offset: 4px; }
   object-fit: contain;
 }
 
-.media-video-dialog-open { overflow: hidden; }
+.media-photo-dialog-open, .media-video-dialog-open { overflow: hidden; }
 
 .media-video-viewer {
   width: min(700px, calc(100% - 24px));
@@ -362,6 +362,9 @@ body > .cookie-consent-banner {
 
 @media (max-width: 640px) {
   .media-wrap { width: calc(100% - 32px); }
+  .media-catalog h2, .media-catalog h3, .media-catalog > section > p,
+  .media-card figcaption, .media-card__title { text-align: center; }
+  .media-catalog > section > p { margin-inline: auto; }
   .media-jumps {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

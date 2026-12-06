@@ -15,7 +15,7 @@
       padding-top: calc(82px + env(safe-area-inset-top));
     }
     .mobile-menu {
-      padding-top: calc(82px + env(safe-area-inset-top)) !important;
+      padding-top: max(8px, env(safe-area-inset-top)) !important;
       padding-bottom: calc(26px + env(safe-area-inset-bottom)) !important;
     }
   }

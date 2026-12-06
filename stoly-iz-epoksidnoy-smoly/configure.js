@@ -33,7 +33,22 @@ function result() {
   $('#project-request').href = C.requestUrl(state);
 }
 function render(focus=true){$('#steps-nav').innerHTML=titles.map((title,i)=>`<button type="button" data-step="${i}" ${i>visited?'disabled':''} ${i===step?'aria-current="step"':''} class="${i<step?'done':''}" aria-label="Шаг ${i+1}: ${escape(title)}">${String(i+1).padStart(2,'0')}</button>`).join('');$('#step-counter').textContent=`Шаг ${step+1} из 8`;$('#step-title').textContent=titles[step];$('#step-note').textContent=step===3&&product().dimensionsConfirmed?'Размеры образца предоставлены мастерской: Ø 110 см, высота 50 см, толщина 5 см. Можно указать желаемые размеры.':notes[step];$('#step-content').innerHTML=content();$('#step-error').textContent='';$('#previous').disabled=step===0;$('#step-form').hidden=step===7;$('#result').hidden=step!==7;sidebar();if(focus&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#step-content').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});if(focus)$('#step-title').focus({preventScroll:false})}
-function validate(){if(step!==3)return true;const input=[...document.querySelectorAll('[data-dim]')].find(el=>!Number.isFinite(Number(el.value))||el.value===''||Number(el.value)<Number(el.min)||Number(el.value)>Number(el.max)||!el.validity.valid);if(input){$('#step-error').textContent='Проверьте размеры: '+input.parentElement.firstChild.textContent.trim()+' — от '+input.min+' до '+input.max+'.';input.focus();return false}return true}
+function validate() {
+  if (step !== 3) return true;
+  const fields = [...document.querySelectorAll('[data-dim]')];
+  fields.forEach(field => {
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+  });
+  const input = fields.find(field => field.value === '' || !field.validity.valid);
+  if (!input) return true;
+  const label = input.parentElement.firstChild.textContent.trim();
+  $('#step-error').textContent = `Допустимый диапазон для поля «${label}» — от ${input.min} до ${input.max} см.`;
+  input.setAttribute('aria-invalid', 'true');
+  input.setAttribute('aria-describedby', 'step-error');
+  input.focus();
+  return false;
+}
 $('#step-form').addEventListener('submit',e=>{e.preventDefault();if(!validate())return;step=Math.min(7,step+1);visited=Math.max(visited,step);render()});$('#previous').addEventListener('click',()=>{step=Math.max(0,step-1);render()});$('#steps-nav').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&!b.disabled&&validate()){step=Number(b.dataset.step);render()}});$('#step-content').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;const {key,value}=b.dataset;remember();if(key==='product')selectProduct(value);else if(key==='shape')Object.assign(state,C.changeShape(state,value));else{state[key]=value;Object.assign(state,C.normalize(state))}$('#step-content').innerHTML=content();sidebar();document.querySelector(`[data-key="${key}"][data-value="${CSS.escape(value)}"]`)?.focus({preventScroll:true})});
 $('#step-content').addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))e.target.dataset.before=e.target.value});
 $('#step-content').addEventListener('change',e=>{if(!e.target.matches('input,textarea')||e.target.dataset.before===e.target.value)return;const previous={...state};const key=e.target.dataset.dim||e.target.dataset.setting||'idea';previous[key]=key==='idea'||key==='resinColor'?(e.target.dataset.before||''):Number(e.target.dataset.before);if(key==='w'&&C.locked(state.shape))previous.d=previous.w;undoStack.push(previous);if(undoStack.length>40)undoStack.shift();redoStack.length=0;e.target.dataset.before=e.target.value;persist()});
@@ -44,5 +59,53 @@ $('#reset-config').addEventListener('click',()=>{remember();Object.assign(state,
 $('#edit-result').addEventListener('click',()=>{step=0;render()});
 $('#telegram').addEventListener('click',()=>{if(window.DREV_EPOXY_PROJECT_SHARE)$('#telegram').href=window.DREV_EPOXY_PROJECT_SHARE.telegram()});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('#copy-status').textContent='Бриф скопирован. Можно вставить в сообщение мастерской.'}catch{$('#copy-status').textContent='Выделите текст брифа выше и скопируйте его вручную.'}});
-const frame=$('#live-preview');function syncPreview(){if(!frame)return;if(Object.entries(C.limits).some(([k,[lo,hi]])=>state[k]===''||!Number.isFinite(Number(state[k]))||state[k]<lo||state[k]>hi)){$('#preview-status').textContent='Проверьте размеры';return}frame.contentWindow?.postMessage({type:'drev-epoxy-preview',config:{...state,idea:''}},C.messageTarget);$('#preview-status').textContent='Обновляем вид';}frame?.addEventListener('load',syncPreview);addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!==C.messageOrigin)return;if(e.data?.type==='drev-epoxy-preview-ready')syncPreview();if(e.data?.type==='drev-epoxy-preview-unavailable')$('#preview-status').textContent='3D недоступно в браузере';if(e.data?.type==='drev-epoxy-preview-rendered')$('#preview-status').textContent='Выбранный вариант';});window.DREV_EPOXY_PROJECT_CONTEXT={get:()=>({config:{...state}})};render(false);
+const frame = $('#live-preview');
+const previewButton = $('#load-preview');
+const previewStatus = $('#preview-status');
+let previewTimer;
+let previewUnavailable = false;
+
+function syncPreview() {
+  if (!frame.hasAttribute('src')) return;
+  const invalidDimensions = Object.entries(C.limits).some(([key, [min, max]]) => {
+    const value = state[key];
+    return value === '' || !Number.isFinite(Number(value)) || value < min || value > max;
+  });
+  if (invalidDimensions) {
+    if (!previewUnavailable) previewStatus.textContent = 'Проверьте размеры';
+    return;
+  }
+  frame.contentWindow?.postMessage({type:'drev-epoxy-preview',config:{...state,idea:''}}, C.messageTarget);
+  if (!previewUnavailable) previewStatus.textContent = 'Обновляем вид';
+}
+
+function loadPreview(moveFocus) {
+  if (frame.hasAttribute('src')) return;
+  previewStatus.textContent = 'Загружаем модель';
+  frame.hidden = false;
+  frame.src = frame.dataset.src;
+  previewButton.hidden = true;
+  if (moveFocus) previewStatus.focus({preventScroll:true});
+  previewTimer = setTimeout(() => {
+    previewStatus.textContent = 'Модель ещё загружается. Подбор можно продолжить.';
+  }, 12000);
+}
+
+frame.addEventListener('load', syncPreview);
+addEventListener('message', event => {
+  if (event.source !== frame.contentWindow || event.origin !== C.messageOrigin) return;
+  const type = event.data?.type;
+  if (type === 'drev-epoxy-preview-ready') syncPreview();
+  if (type === 'drev-epoxy-preview-unavailable' || type === 'drev-epoxy-preview-rendered') {
+    clearTimeout(previewTimer);
+    previewUnavailable = type === 'drev-epoxy-preview-unavailable';
+    if (previewUnavailable) syncPreview();
+    previewStatus.textContent = previewUnavailable ? '3D недоступно в браузере' : 'Выбранный вариант';
+  }
+});
+previewButton.addEventListener('click', () => loadPreview(true));
+previewButton.hidden = false;
+if (matchMedia('(min-width: 651px)').matches) loadPreview(false);
+window.DREV_EPOXY_PROJECT_CONTEXT={get:()=>({config:{...state}})};
+render(false);
 })();

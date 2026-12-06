@@ -1,5 +1,12 @@
 const catalog = document.querySelector('.media-catalog');
 
+function closeOnBackdrop(event) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+}
+
 catalog?.addEventListener('toggle', ({ target }) => {
   if (target instanceof HTMLDetailsElement && !target.open) {
     target.querySelectorAll('video').forEach((video) => video.pause());
@@ -16,14 +23,23 @@ if (linkedClip?.matches('.media-card--video')) {
 const viewer = document.querySelector('.media-viewer');
 if (catalog && viewer?.showModal) {
   const viewerImage = new Image();
+  let photoOpener;
+  catalog.querySelectorAll('.media-card--photo > a').forEach(photo => photo.setAttribute('aria-haspopup', 'dialog'));
   catalog.addEventListener('click', (event) => {
     const photo = event.target.closest('.media-card--photo > a');
-    if (!photo || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!photo || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    photoOpener = photo;
     viewerImage.alt = photo.querySelector('img').alt;
     viewerImage.src = photo.href;
     if (!viewerImage.isConnected) viewer.append(viewerImage);
     viewer.showModal();
+    document.documentElement.classList.add('media-photo-dialog-open');
+  });
+  viewer.addEventListener('click', closeOnBackdrop);
+  viewer.addEventListener('close', () => {
+    document.documentElement.classList.remove('media-photo-dialog-open');
+    photoOpener?.focus({ preventScroll: true });
   });
 }
 
@@ -113,6 +129,7 @@ if (catalog && typeof videoDialog.showModal === 'function' && catalog.querySelec
     if (button.disabled) (button === next ? previous : next).focus();
   });
 
+  videoDialog.addEventListener('click', closeOnBackdrop);
   videoDialog.addEventListener('close', () => {
     restoreClip();
     document.documentElement.classList.remove('media-video-dialog-open');
