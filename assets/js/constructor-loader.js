@@ -35,7 +35,7 @@
     if (loading) loading.hidden = false;
 
     var threeUrl = new URL("../vendor/three-0.159.0.min.js", loaderBase).href;
-    var appUrl = new URL("stair-configurator.js?v=20261110-mobile-performance-v6", loaderBase).href;
+    var appUrl = new URL("stair-configurator.js?v=20261206-stair-textures", loaderBase).href;
 
     addScript(threeUrl, function () {
       var appRuntimeFailed = false;

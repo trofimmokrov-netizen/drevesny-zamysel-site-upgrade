@@ -10,6 +10,15 @@
   const names = { oak: "Дуб", ash: "Ясень", larch: "Лиственница", walnut: "Американский орех" };
   const select = document.getElementById("wood");
   const trigger = document.getElementById("woodPreviewTrigger");
+  const finishes = new Set();
+  for (const option of select?.options || []) {
+    const finish = option.dataset.blenderFinish;
+    names[option.value] = option.textContent.trim();
+    if (finish && /^[a-z0-9-]+$/.test(finish)) {
+      finishes.add(option.value);
+      paths[option.value] = "./assets/images/blender/wood/" + finish + "-base-color.webp";
+    }
+  }
   const dialog = document.createElement("dialog");
   dialog.className = "wood-preview-dialog";
   dialog.setAttribute("aria-label", "Текстура древесины крупным планом");
@@ -26,7 +35,7 @@
     image.src = paths[wood];
     image.alt = "Фактура древесины: " + names[wood].toLowerCase();
     image.style.filter = filters[wood] || "none";
-    caption.textContent = names[wood] + " · фактура материала крупным планом";
+    caption.textContent = names[wood] + (finishes.has(wood) ? " · визуализация фактуры" : " · фактура материала крупным планом");
     const selectButton = dialog.querySelector(".wood-preview-dialog__select");
     if (selectButton) selectButton.textContent = "Выбрать: " + names[wood];
     const wasOpen = dialog.open;
@@ -73,13 +82,19 @@
     options.className = "wood-material-options";
     options.setAttribute("role", "group");
     options.setAttribute("aria-label", "Быстрый выбор породы дерева");
-    Object.keys(paths).forEach((key) => {
+    Array.from(select.options, (item) => item.value).filter((key) => paths[key]).forEach((key) => {
       const option = document.createElement("button");
       option.type = "button";
       option.className = "wood-material-option";
       option.dataset.wood = key;
       option.setAttribute("aria-pressed", String(select.value === key));
-      option.innerHTML = '<span class="wood-material-option__swatch" data-wood="' + key + '" aria-hidden="true"></span><span>' + names[key] + '</span>';
+      const swatch = document.createElement("span");
+      swatch.className = "wood-material-option__swatch";
+      swatch.dataset.wood = key;
+      swatch.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.textContent = names[key];
+      option.append(swatch, label);
       option.addEventListener("click", () => {
         select.value = key;
         select.dispatchEvent(new Event("change", { bubbles: true }));
