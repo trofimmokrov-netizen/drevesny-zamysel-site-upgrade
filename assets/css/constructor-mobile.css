@@ -272,5 +272,16 @@
 }
 .viewer-playback[hidden] { display: none; }
 .viewer-playback .icon-button { min-height: 44px; padding: 7px 12px; font-size: 12px; }
+.viewer-playback .icon-button[aria-pressed="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+#stairCanvas:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
 .viewer-playback__status { color: var(--muted); font-size: 12px; }
-.wood-material-option__swatch[data-wood="smoked-oak"] { background: linear-gradient(135deg,#827064,#4d3e35); }
+.wood-material-option__swatch[data-wood="american-white-oak"] { background: linear-gradient(135deg,#deca9f,#a98a60); }
+.wood-material-option__swatch[data-wood="hard-maple"] { background: linear-gradient(135deg,#f1dfbf,#c4a982); }
+.wood-material-option__swatch[data-wood="warm-oak"] { background: linear-gradient(135deg,#dfb77b,#b58143); }
+
+.canvas-error { align-content:center; padding:16px; overflow:auto; }
+.stair-fallback { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; max-width:32rem; margin:0; }
+.stair-fallback img { width:100%; height:clamp(72px,19vh,168px); aspect-ratio:16/9; object-fit:cover; }
+.stair-fallback figcaption { width:100%; }
+.stair-fallback a,.stair-fallback-note a { display:inline-flex; min-height:44px; align-items:center; color:var(--green); text-underline-offset:3px; }
+.stair-fallback-note { padding:16px; text-align:center; }

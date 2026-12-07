@@ -675,7 +675,8 @@
           <span class="step-num">2</span>
           <div class="step-content">
             <h3>Выездной замер и договор</h3>
-            <p>Специалист снимает размеры на объекте, обсуждает конфигурацию, ограждения и отделку. После замера готовим расчёт; если нужно больше времени на проработку, сообщим об этом заранее. Договор заключаем после согласования деталей.</p>
+            <p>Специалист снимает размеры на объекте, обсуждает конфигурацию, ограждения и отделку. После замера готовим расчёт. Если потребуется больше времени на проработку, сообщим заранее. Договор заключаем после согласования деталей.</p>
+            <p>При заключении договора на изготовление лестницы замер бесплатный. Без договора выездной замер и проект стоят 10&nbsp;000&nbsp;₽. В эту сумму входят выезд специалиста и работа на объекте.</p>
             <span class="step-days">День 2–4</span>
           </div>
         </div>
@@ -707,12 +708,12 @@
 
       <div class="process-right">
         <div class="process-card">
-          <h3>Всё включено в цену</h3>
+          <h3>Условия заказа лестницы</h3>
           <p>Аванс вносится до начала работ; окончательный расчёт — после завершения работ и подписания акта. Размер платежей указывается в договоре и спецификации.</p>
           <div class="process-meta">
             <div class="meta-row"><span>Оплата</span><span>2 этапа по договору</span></div>
-            <div class="meta-row"><span>Замер</span><span>Бесплатно</span></div>
-            <div class="meta-row"><span>3D-проект</span><span>Бесплатно</span></div>
+            <div class="meta-row"><span>Замер при заключении договора</span><span>Бесплатно</span></div>
+            <div class="meta-row"><span>Замер и проект без договора</span><span>10&nbsp;000&nbsp;₽</span></div>
             <div class="meta-row"><span>Доставка по МО</span><span>Включена</span></div>
             <div class="meta-row"><span>Монтаж</span><span>Включён</span></div>
             <div class="meta-row"><span>Гарантия</span><span>10 лет</span></div>
@@ -910,6 +911,7 @@
         <h2 id="contact-heading">Обсудим ваш проект</h2>
         <p>Оставьте заявку — перезвоним в течение 30 минут в рабочее время. Выезд замерщика по всей Московской области.</p>
         <p class="contact-start-note" aria-live="polite">Для первого разговора достаточно описать задачу. Подскажем, с чего начать и какие варианты подойдут.</p>
+        <p>При заключении договора на лестницу замер бесплатный. Без договора выездной замер и проект стоят 10&nbsp;000&nbsp;₽.</p>
         <div class="form-contact-row">
           <div class="contact-item">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h4l1.5 4-2 1.5a10 10 0 004 4L11 9.5l4 1.5v4c0 1-1 1.5-2 1.5C5 16.5 0 10 0 4c0-1 .5-2 2-2z" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -1332,6 +1334,17 @@
   </div>
 </footer>
 
+<details class="mobile-contact-widget" id="mobileContactWidget" hidden>
+  <summary class="mobile-contact-widget__launcher">Связаться</summary>
+  <nav class="mobile-contact-widget__menu" aria-label="Связаться с мастерской">
+    <a href="https://max.ru/id331701797055_bot">Написать в MAX</a>
+    <a href="https://t.me/drevesnyzamysel_bot">Написать в Telegram</a>
+    <a href="#request-form" data-contact-callback data-lead-service="Обратный звонок">Заказать обратный звонок</a>
+    <a href="#request-form" data-contact-livechat data-lead-service="Обращение с сайта">Онлайн-чат</a>
+    <p class="mobile-contact-widget__status" role="status" hidden></p>
+  </nav>
+</details>
+
       <div class="cookie-banner" id="cookieBanner" role="region" aria-live="polite" aria-label="Уведомление об использовании cookie">
   <div class="cookie-banner__text">
     <strong>Настройки cookie и внешних сервисов</strong>
@@ -1386,7 +1399,8 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261201-header"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261207-mobile-contact"></script>
+<script defer src="./assets/js/mobile-contact-widget.js?v=20261207"></script>
 <script>
   (function(w,d,u){
     var loaded=false;
@@ -1439,7 +1453,7 @@
     catch (_) {}
   })(window,document,'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_1_mxd7ow.js');
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css" />
+<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261207-mobile-contact" />
 <style id="motion-css-fallback">
   @keyframes motion-lite-rise {
     from { transform:translate3d(0,9px,0); }

@@ -95,6 +95,7 @@
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
+      if (e.defaultPrevented) return;
       const hash = a.getAttribute('href');
       const compactLayout = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
       const articlesJump = hash === '#articles' && compactLayout;
@@ -179,7 +180,9 @@
     const contactNote = document.querySelector('#contact .contact-start-note');
     const title = link?.dataset.leadService || entryTitle || productTitle?.textContent.trim();
     window.setSiteLeadInterest?.(title || 'Расчёт лестницы', tableConfig);
-    if (title && contactNote) {
+    if (title === 'Обратный звонок' && contactNote) {
+      contactNote.textContent = 'Укажите номер телефона в форме, и менеджер вам перезвонит.';
+    } else if (title && contactNote) {
       contactNote.textContent = `Вы выбрали направление «${title}». Оставьте контакты — менеджер уточнит детали и поможет с расчётом.`;
     } else if (contactNote && !incomingStairConfig) {
       contactNote.textContent = 'Для первого разговора достаточно описать задачу. Подскажем, с чего начать и какие варианты подойдут.';

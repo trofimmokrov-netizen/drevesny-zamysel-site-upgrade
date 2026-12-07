@@ -11,10 +11,12 @@
   };
   const fallbackColors = {
     oak: ["#a87943", "#684827"],
+    "american-white-oak": ["#bea579", "#826640"],
+    "hard-maple": ["#dcc5a2", "#aa8e6e"],
+    "warm-oak": ["#ba8b4e", "#80532b"],
     ash: ["#c39a69", "#80603d"],
     larch: ["#ae7950", "#714729"],
-    walnut: ["#704b3c", "#3d2c27"],
-    "smoked-oak": ["#5d4434", "#30251f"]
+    walnut: ["#704b3c", "#3d2c27"]
   };
 
   function woodMapUrl(finish, kind) {

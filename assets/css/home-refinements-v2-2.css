@@ -188,6 +188,66 @@
 
 /* id="mobile-bitrix-refinements" */
 
+.mobile-contact-widget[hidden] { display: none; }
+
+@media (max-width: 720px), (pointer: coarse) and (hover: none) {
+  /* The site launcher uses the same Bitrix form and live-chat integration. */
+  .has-mobile-contact-menu .b24-widget-button-wrapper .b24-widget-button-block,
+  .has-mobile-contact-menu .b24-widget-button-wrapper .b24-widget-button-social,
+  .has-mobile-contact-menu .b24-widget-button-wrapper .b24-widget-button-popup,
+  body.cookie-banner-visible .mobile-contact-widget { display: none !important; }
+
+  .mobile-contact-widget {
+    position: fixed;
+    inset-inline-end: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 10140;
+  }
+  .mobile-contact-widget__launcher {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    width: fit-content;
+    margin-inline-start: auto;
+    padding: 8px 16px;
+    border: 1px solid #405345;
+    border-radius: 999px;
+    background: #334538;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-contact-widget__launcher::-webkit-details-marker { display: none; }
+  .mobile-contact-widget__menu {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + 8px);
+    display: grid;
+    width: min(250px, calc(100vw - 32px));
+    padding: 6px;
+    border: 1px solid #d7d0c3;
+    border-radius: 8px;
+    background: #fcfaf5;
+    box-shadow: 0 8px 28px #242b2130;
+  }
+  .mobile-contact-widget:not([open]) .mobile-contact-widget__menu { display: none; }
+  .mobile-contact-widget__menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    color: #2c4033;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mobile-contact-widget__menu a + a { border-top: 1px solid #e8e2d7; }
+  .mobile-contact-widget__status { margin: 4px 10px 6px; color: #44433d; font-size: 12px; }
+  .mobile-contact-widget__launcher:focus-visible,
+  .mobile-contact-widget__menu a:focus-visible { outline: 2px solid #92734c; outline-offset: -2px; }
+}
+
   /* Keep Bitrix24's greeting from covering the first screen on phones. */
   @media (max-width: 720px) {
     .b24-widget-button-popup {

@@ -30,10 +30,11 @@
 <meta name="twitter:image" content="https://xn----8sbehfbcoqyjh9arg8mf.xn--p1ai/assets/images/social-preview.jpg">
 <link rel="icon" href="./favicons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/css/stair-configurator.css?v=20261105-risers-v1">
-<link rel="stylesheet" href="./assets/css/constructor-mobile.css?v=20261206-stair-textures">
-<script defer src="./assets/js/stair-materials.js?v=20261206"></script>
+<link rel="stylesheet" href="./assets/css/constructor-mobile.css?v=20261207-wood-species">
+<script defer src="./assets/js/stair-materials.js?v=20261207-wood-species"></script>
 <script defer src="./assets/js/stair-motion.js?v=20261206"></script>
-<script defer src="./assets/js/constructor-loader.js?v=20261206-stair-textures"></script>
+<script defer src="./assets/js/stair-tread.js?v=20261207"></script>
+<script defer src="./assets/js/constructor-loader.js?v=20261207-stair-detail"></script>
 <script src="assets/js/yandex-metrika-consent.js?v=20261106-counter-110344922" defer></script>
   <script src="assets/js/yandex-metrika-goals.js?v=20261125-goals-v3" defer></script>
     <link rel="stylesheet" href="assets/css/cookie-consent.css?v=20261202-settings">
@@ -50,9 +51,23 @@
 <div class="preview-column">
 <div class="viewer">
 <div class="viewer-toolbar"><span class="viewer-title"><i class="live-dot"></i>3D-предпросмотр</span><div class="viewer-actions"><button id="zoomOut" class="icon-button zoom-button" type="button" aria-label="Отдалить модель" title="Отдалить">−</button><button id="zoomIn" class="icon-button zoom-button" type="button" aria-label="Приблизить модель" title="Приблизить">+</button><button id="resetView" class="icon-button" type="button">Вписать модель</button><button id="saveImage" class="icon-button" type="button">Скачать PNG</button></div></div>
-<div class="canvas-wrap" id="canvasWrap" aria-busy="true"><canvas id="stairCanvas" aria-label="Интерактивная трёхмерная модель лестницы"></canvas><div class="canvas-help">Мышь: перетаскивание и колесо · Телефон: горизонтальный жест вращает модель, кнопки + / − меняют масштаб</div><div class="canvas-loading" id="canvasLoading" role="status" aria-live="polite" hidden>Подготавливаем 3D‑просмотр…</div><div class="canvas-error" id="canvasError" role="alert" hidden>Не удалось запустить 3D-просмотр. Попробуйте открыть страницу в актуальной версии Chrome, Edge или Safari.</div></div>
+<div class="canvas-wrap" id="canvasWrap" aria-busy="true"><canvas id="stairCanvas" aria-label="Интерактивная трёхмерная модель лестницы. Стрелки вращают модель."></canvas><div class="canvas-help">Мышь: перетаскивание и колесо · Телефон: горизонтальный жест вращает модель, кнопки + / − меняют масштаб</div><div class="canvas-loading" id="canvasLoading" role="status" aria-live="polite" hidden>Подготавливаем 3D‑просмотр…</div>
+  <div class="canvas-error" id="canvasError" hidden>
+    <figure class="stair-fallback">
+      <img src="./assets/images/portfolio/branded/thumbs/preview-open-stairs.webp" alt="Открытая деревянная лестница из портфолио мастерской" loading="lazy" decoding="async">
+      <figcaption role="status">3D-просмотр недоступен. Посмотрите готовые работы или обсудите свой проект.</figcaption>
+      <a href="./portfolio.html">Смотреть портфолио</a>
+      <a href="./index.html#request-form">Оставить заявку</a>
+    </figure>
+  </div>
+</div>
+<noscript>
+  <style>#canvasWrap{display:none}</style>
+  <p class="stair-fallback-note">Для 3D-модели требуется JavaScript. <a href="./portfolio.html">Смотреть портфолио</a> · <a href="./index.html#request-form">Оставить заявку</a></p>
+</noscript>
 <div class="viewer-caption"><span>Предварительная визуализация</span><span id="modelDimensions">900 × 2800 мм</span></div>
 <div class="viewer-playback" id="assemblyControls" hidden>
+  <button class="icon-button" id="detailView" type="button" aria-pressed="false" aria-controls="stairCanvas">Ступени крупно</button>
   <button class="icon-button" id="playAssembly" type="button">Показать сборку</button>
   <span class="viewer-playback__status" id="assemblyStatus" role="status"></span>
 </div></div>
@@ -74,19 +89,22 @@
 <label class="field lighting-option"><span>Сценарий LED-подсветки</span><select id="lightingMode"><option value="standard">Стандартная · светятся все ступени</option><option value="smart">Умная · включение по ступеням</option></select></label>
 <label class="field lighting-option"><span><input type="checkbox" id="nightView"> Ночной вид</span></label>
 <label class="field"><span>Материал ступеней</span><select id="wood">
-  <option value="oak" data-blender-finish="natural-oak" data-blender-surface>Дуб</option>
+  <option value="oak" data-blender-finish="natural-oak" data-blender-surface>Европейский дуб</option>
+  <option value="american-white-oak" data-blender-finish="american-white-oak" data-blender-surface>Американский белый дуб</option>
+  <option value="walnut" data-blender-finish="american-walnut" data-blender-surface>Американский орех</option>
+  <option value="hard-maple" data-blender-finish="hard-maple" data-blender-surface>Сахарный клён</option>
   <option value="ash">Ясень</option>
   <option value="larch">Лиственница</option>
-  <option value="walnut" data-blender-finish="american-walnut" data-blender-surface>Американский орех</option>
-  <option value="smoked-oak" data-blender-finish="smoked-oak" data-blender-surface>Копчёный дуб</option>
+  <option value="warm-oak" data-blender-finish="warm-oak" data-blender-surface>Европейский дуб · медовый тон</option>
 </select></label><button class="wood-preview-trigger" id="woodPreviewTrigger" type="button">Рассмотреть текстуру дерева</button>
 <div class="range-field"><label for="width"><span>Ширина марша</span><output id="widthValue">900 мм</output></label><input id="width" type="range" min="700" max="1200" step="50" value="900"><div class="range-ends"><span>700 мм</span><span>1200 мм</span></div></div>
 <div class="range-field"><label for="height"><span>Высота между этажами</span><output id="heightValue">2800 мм</output></label><input id="height" type="range" min="2400" max="3400" step="100" value="2800"><div class="range-ends"><span>2400 мм</span><span>3400 мм</span></div></div>
 <div class="range-field"><label for="depth"><span>Глубина ступени</span><output id="depthValue">280 мм</output></label><input id="depth" type="range" min="230" max="320" step="10" value="280"><div class="range-ends"><span>230 мм</span><span>320 мм</span></div></div>
 <div class="range-field"><label for="steps"><span>Количество ступеней</span><output id="stepsValue">14</output></label><input id="steps" type="range" min="10" max="18" step="1" value="14"><div class="range-ends"><span>10</span><span>18</span></div></div>
-<div class="summary"><span class="summary-mark" aria-hidden="true">i</span><p id="summaryText">Прямая лестница · дуб · два боковых косоура</p></div>
+<div class="summary"><span class="summary-mark" aria-hidden="true">i</span><p id="summaryText">Прямая лестница · европейский дуб · два боковых косоура</p></div>
 <a class="submit-link" id="submitLink" href="./index.html#contact">Обсудить эту конфигурацию <span aria-hidden="true">↗</span></a>
 <p class="fineprint">Параметры предварительные. Инженер проверит геометрию проёма и рассчитает конструкцию после замера.</p>
+<p class="fineprint">Без договора выездной замер и проект стоят 10&nbsp;000&nbsp;₽. При заключении договора на лестницу замер бесплатный.</p>
 </aside></section>
 <section class="howto"><p class="eyebrow">Управление</p><p><strong>Мышь:</strong> вращение левой кнопкой, приближение колёсиком. <strong>Телефон:</strong> горизонтальный жест вращает модель, кнопки «+» и «−» меняют масштаб. Вертикальный жест прокручивает страницу. Сравните древесину, каркас, подступенники и боковые опоры. Параметры предварительные — геометрию проверит инженер.</p></section>
 </main>

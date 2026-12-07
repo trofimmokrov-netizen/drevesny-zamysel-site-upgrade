@@ -84,7 +84,8 @@ window.SITE_DATA = {
         "t": 5,
         "shape": "rectangle",
         "resin": "#e7e4d9",
-        "wood": "#966337"
+        "wood": "#966337",
+        "woodFinish": "Светлый дуб"
       }
     },
     {
