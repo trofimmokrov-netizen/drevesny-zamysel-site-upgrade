@@ -3,11 +3,10 @@
 import argparse
 from pathlib import Path
 import sys
-from tempfile import TemporaryDirectory
 
-import bpy
 import numpy as np
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import warm_oak_finish as studio
 
@@ -48,47 +47,11 @@ def main():
     parser.add_argument("--private-dir", required=True, type=Path)
     parser.add_argument("--web-dir", type=Path, default=studio._SITE / "assets/images/blender/wood")
     options = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    private = options.private_dir.resolve()
-    if private.is_relative_to(studio._SITE):
-        raise ValueError("Keep Blender source files outside the public directory")
-    maps_directory = private / "renders" / "wood-finishes" / SLUG
-    scenes = private / "scenes"
-    web = options.web_dir.resolve()
-    for directory in (maps_directory, scenes, web):
-        directory.mkdir(parents=True, exist_ok=True)
-
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.context.preferences.filepaths.file_preview_type = "NONE"
-    packed = {}
-    with TemporaryDirectory(prefix=f"{SLUG}-", dir=web) as temporary:
-        staging = Path(temporary)
-        for kind, data in generate_maps(5127).items():
-            image = studio._image(bpy, f"{TITLE} · {kind}", data, kind)
-            studio._save_map(image, maps_directory / f"{SLUG}-{kind}.png", "PNG")
-            image.pack()
-            packed[kind] = image
-            delivery = image if kind == "base-color" else studio._image(
-                bpy, f"{TITLE} web · {kind}", studio._half_size(data, kind), kind
-            )
-            target = staging / f"{SLUG}-{kind}.webp"
-            studio._save_map(delivery, target, "WEBP", 94 if kind == "normal" else 87)
-            if delivery != image:
-                bpy.data.images.remove(delivery)
-            print(f"{kind}: {target.stat().st_size} bytes", flush=True)
-
-        material = studio._pack_material(bpy, packed)
-        material.name = TITLE
-        material.diffuse_color = (0.77, 0.63, 0.45, 1)
-        studio._studio_sample(bpy, material)
-        for obj in bpy.context.scene.objects:
-            if obj.name.startswith("Honey oak"):
-                obj.name = obj.name.replace("Honey oak", "Sugar maple").replace("Flat-sawn workshop sample", "Workshop sample")
-                obj.data.name = obj.name
-        bpy.context.scene.world.name = "Neutral sugar maple sample environment"
-        bpy.ops.wm.save_as_mainfile(filepath=str(scenes / f"{SLUG}.blend"), compress=True)
-        for target in staging.iterdir():
-            target.replace(web / target.name)
+    studio.bake_finish(
+        slug=SLUG, title=TITLE, maps=generate_maps(5127),
+        private_dir=options.private_dir, web_dir=options.web_dir,
+        diffuse_color=(0.77, 0.63, 0.45),
+    )
 
 
 if __name__ == "__main__":

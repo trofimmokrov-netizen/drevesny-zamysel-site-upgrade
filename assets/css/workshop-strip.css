@@ -1,0 +1,61 @@
+.workshop-strip {
+  padding: clamp(12px, 2vw, 20px) clamp(12px, 4vw, 40px);
+  border-block: 1px solid #a0886266;
+  background: radial-gradient(ellipse at 50% 0, #3b4e41, transparent 82%), #28362e;
+  color: #faf6ed;
+  scroll-margin-block-start: 104px;
+}
+
+.workshop-strip__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.workshop-strip__list > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.1vw, 14px);
+  min-width: 0;
+  padding: 0 10px;
+  font: 600 clamp(18px, 2vw, 25px)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+
+.workshop-strip__list > li + li { border-inline-start: 1px solid #d5b87966; }
+.workshop-strip__list > li > span:last-child { overflow-wrap: anywhere; }
+
+.workshop-strip__icon {
+  display: block;
+  flex: none;
+  width: 48px;
+  aspect-ratio: 4 / 3;
+  background: var(--workshop-icon) left center / 1300% 100% no-repeat;
+}
+
+.workshop-strip__icon--stair { --workshop-icon: url('../media/blender/stair-button.webp?v=20261208-button'); }
+.workshop-strip__icon--project { --workshop-icon: url('../media/blender/project-button.webp?v=20261208-home'); }
+.workshop-strip__icon--warranty { --workshop-icon: url('../media/blender/warranty-mark.webp?v=20261208'); }
+
+@media (max-width: 640px) {
+  .workshop-strip__list > li {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    padding-inline: 5px;
+    text-align: center;
+    font: 650 clamp(11px, 2.8vw, 13px)/1.35 Manrope, Arial, sans-serif;
+  }
+
+  .workshop-strip__icon { width: 40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-strip--seen .workshop-strip__icon { animation: studio-stair-step 520ms steps(12, end); }
+  .workshop-strip--seen .workshop-strip__icon--project { animation-delay: 80ms; }
+  .workshop-strip--seen .workshop-strip__icon--warranty { animation-delay: 160ms; }
+  html.page-hidden .workshop-strip__icon { animation-play-state: paused; }
+}

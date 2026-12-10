@@ -176,6 +176,7 @@ def main():
     bpy.context.view_layer.objects.active = tread
     tread.select_set(True)
     bpy.context.preferences.filepaths.save_version = 0
+    bpy.context.preferences.filepaths.file_preview_type = "NONE"
     bpy.ops.wm.save_as_mainfile(filepath=str(source), compress=True)
 
     glb_path = destination / "stair-tread.glb"

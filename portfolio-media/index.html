@@ -19,10 +19,17 @@
   <link rel="stylesheet" href="../assets/css/typography.css">
   <link rel="stylesheet" href="../assets/css/cookie-consent.css?v=20261202-settings">
   <link rel="stylesheet" href="../assets/css/portfolio-media.css?v=20261129-woodwork">
+  <link rel="stylesheet" href="../assets/css/studio-films.css?v=20261209-faststart">
+  <link rel="stylesheet" href="../assets/css/studio-transitions.css?v=1">
+  <style>
+    .media-catalog .studio-films { padding-block: clamp(24px, 4vw, 46px); border-radius: 5px; }
+    .media-catalog .studio-films h2, .media-catalog .studio-clip__caption h3 { text-align: left; }
+  </style>
   <script defer src="../assets/js/yandex-metrika-consent.js?v=20261106-counter-110344922"></script>
   <script defer src="../assets/js/yandex-metrika-goals.js?v=20261125-goals-v3"></script>
   <script defer src="../assets/js/cookie-consent-ui.js?v=20261202-settings" data-services="analytics"></script>
   <script defer src="../assets/js/portfolio-media.js?v=20261127-gallery"></script>
+  <script defer src="../assets/js/studio-films.js?v=20261209-faststart"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,13 +61,14 @@
       <a class="media-back" href="../portfolio.html"><span aria-hidden="true">←</span> К портфолио</a>
       <h1>Работы в фото и видео</h1>
       <p>Посмотрите, как выглядят готовые лестницы и столы, и загляните в мастерскую. В подборке есть примеры подсветки ступеней, обработки дерева и заливки смолы.</p>
-      <p class="media-intro__counts">64 фотографии · 41 видео</p>
+      <p class="media-intro__counts">64 фотографии · 41 видео · 2 анимации Blender</p>
     </header>
     <div class="media-catalog">
       <!-- MEDIA_CATALOG_BEGIN -->
       <nav class="media-jumps" aria-label="Разделы фотопортфолио">
         <a href="#lestnitsy">Лестницы и ограждения</a>
         <a href="#podsvetka">Подсветка и свет</a>
+        <a href="#studio-films">3D-визуализации</a>
         <a href="#masterskaya">В мастерской и на монтаже</a>
         <a href="#mebel">Мебель из дерева</a>
         <a href="#stoly">Столы и эпоксидная смола</a>
@@ -236,6 +244,47 @@
           </details>
         </div>
         <p><a href="../articles/podsvetka-stupeney/">О подсветке ступеней</a> · <a href="../elektrosnabzhenie/#stair-lighting">Подсветка для готовой лестницы</a></p>
+      </section>
+      <section class="studio-films" id="studio-films" aria-labelledby="studio-films-heading">
+        <div class="studio-films__inner">
+          <header class="studio-films__header">
+            <h2 id="studio-films-heading">3D-визуализации лестниц</h2>
+            <p>Анимации из Blender показывают сборку лестницы и работу подсветки.</p>
+          </header>
+          <div class="studio-films__grid">
+            <figure class="studio-clip">
+              <div class="studio-clip__screen">
+                <a class="studio-clip__preview" href="../assets/media/blender/monokosour-assembly.mp4?v=20261209-faststart" aria-label="Смотреть сборку лестницы на монокосоуре">
+                  <img src="../assets/media/blender/monokosour-assembly.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+                  <span class="studio-clip__action" aria-hidden="true">Смотреть сборку</span>
+                </a>
+              </div>
+              <p class="studio-clip__status" role="status"></p>
+              <figcaption class="studio-clip__caption">
+                <h3>Сборка на монокосоуре</h3>
+                <p>На центральную стальную балку устанавливают опоры, дубовые ступени и ограждение.</p>
+              </figcaption>
+            </figure>
+            <figure class="studio-clip">
+              <div class="studio-clip__screen">
+                <a class="studio-clip__preview" href="../assets/media/blender/cantilever-lighting.mp4?v=20261209-faststart" aria-label="Смотреть подсветку консольной лестницы">
+                  <img src="../assets/media/blender/cantilever-lighting.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+                  <span class="studio-clip__action" aria-hidden="true">Смотреть подсветку</span>
+                </a>
+              </div>
+              <p class="studio-clip__status" role="status"></p>
+              <figcaption class="studio-clip__caption">
+                <h3>Подсветка консольной лестницы</h3>
+                <p>Тёплый свет последовательно включается снизу вверх, подсвечивая край каждой ступени.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <a class="studio-films__link" href="../constructor.html">
+            <span class="studio-films__link-mark" aria-hidden="true"></span>
+            <span>Открыть 3D-конструктор</span>
+            <span class="studio-films__link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
       <section id="masterskaya" aria-labelledby="masterskaya-heading">
         <h2 id="masterskaya-heading">В мастерской и на монтаже</h2>

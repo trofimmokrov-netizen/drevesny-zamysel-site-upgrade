@@ -320,22 +320,6 @@
       .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--text-primary); display: block; }
       .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.05em; margin-top: 4px; }
 
-      /* ── TICKER ── */
-      .ticker-wrap { overflow: hidden; border-bottom: 1px solid var(--border); padding: 14px 0; background: var(--off-white); }
-      .ticker {
-          --ticker-gap: clamp(20px, 4vw, 60px);
-          display: flex;
-          justify-content: space-around;
-          gap: var(--ticker-gap);
-          width: max-content;
-          min-width: 200%;
-          padding-inline: calc(var(--ticker-gap) / 2);
-          white-space: nowrap;
-          animation: ticker 22s linear infinite;
-      }
-      .ticker span { flex: none; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); }
-      @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
       /* ── SECTIONS ── */
       section:not(.pswp__scroll-wrap, .hero) { max-width: 1200px; margin: 0 auto; padding: 100px 60px; }
       .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }

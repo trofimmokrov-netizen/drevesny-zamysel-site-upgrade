@@ -7,6 +7,8 @@
     ["Светлый дуб", "natural-oak-base-color.webp"],
     ["Тёплый орех", "american-walnut-base-color.webp"],
     ["Тёмный морёный", "smoked-oak-base-color.webp"],
+    ["Американский белый дуб", "american-white-oak-base-color.webp"],
+    ["Сахарный клён", "hard-maple-base-color.webp"],
   ]);
 
   function create(onReady) {

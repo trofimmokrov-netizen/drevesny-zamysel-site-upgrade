@@ -17,6 +17,7 @@
   <meta property="og:image:alt" content="Дубовая лестница со стеклянным ограждением в Барвихе">
   <link rel="icon" type="image/png" href="./favicons/favicon-96x96.png" sizes="96x96">
   <link rel="stylesheet" href="./assets/css/typography.css">
+  <link rel="stylesheet" href="./assets/css/studio-transitions.css?v=1">
   <link rel="stylesheet" href="./assets/css/cookie-consent.css?v=20261202-settings">
   <script type="application/ld+json">
     {
@@ -67,6 +68,9 @@
     .media-teaser p { margin:8px 0 0; color:var(--muted); font-size:14px; }
     .media-teaser a { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 16px; border:1px solid var(--green); border-radius:3px; background:var(--green); color:var(--surface); font-size:13px; font-weight:700; text-decoration:none; }
     .media-teaser a:hover { background:var(--surface); color:var(--green); }
+    .media-teaser__actions { display:grid; gap:6px; }
+    .media-teaser__actions .media-teaser__studio { background:transparent; color:var(--green); }
+    .media-teaser__actions .media-teaser__studio:hover { background:var(--paper); }
     .section-intro { max-width:72ch; margin:10px auto 22px; color:var(--muted); font-size:14px; text-align:center; }
     .photo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
     .photo-grid figure { margin:0; padding:7px; min-width:0; border:1px solid var(--line); border-radius:5px; background:var(--surface); }
@@ -176,7 +180,10 @@
         <h2 id="foto-video-title">Работы в деталях</h2>
         <p>Лестницы с подсветкой, работа мастеров, мебель из дерева и столы со смолой.</p>
       </div>
-      <a href="./portfolio-media/index.html">Смотреть фото и видео <span aria-hidden="true">→</span></a>
+      <div class="media-teaser__actions">
+        <a href="./portfolio-media/index.html">Смотреть фото и видео <span aria-hidden="true">→</span></a>
+        <a class="media-teaser__studio" href="./portfolio-media/index.html#studio-films">3D-визуализации лестниц <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
     <section class="portfolio-section" id="zakrytye" aria-labelledby="zakrytye-title">

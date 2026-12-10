@@ -48,6 +48,8 @@ body { margin:0; background:#f7f5f0; }
 .article-related h2 { margin:0 0 12px; font-size:29px; }
 .article-related ul { margin:0; padding-left:18px; }
 .article-related li { padding:5px 0; }
+.article-inline-ad { max-inline-size:420px; min-block-size:1px; margin-inline:auto; }
+.article-inline-ad--filled { margin-block-start:24px; }
 .article-index__intro { margin-bottom:42px; }
 .article-index__intro h1 { color:#252722; font:400 clamp(44px,7vw,76px)/1 'Cormorant Garamond',Georgia,serif; margin:0 0 16px; text-wrap:balance; }
 .article-index__intro p:last-child { max-width:760px; color:#6e6a62; font-size:16px; line-height:1.8; }

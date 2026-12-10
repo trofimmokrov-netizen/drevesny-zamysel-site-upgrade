@@ -1,0 +1,133 @@
+.wood-comparison {
+  margin-top: 12px;
+  scroll-margin-top: 86px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.wood-comparison > summary {
+  min-height: 48px;
+  padding: 12px clamp(12px, 2vw, 22px);
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wood-comparison > summary::marker {
+  color: var(--accent);
+}
+
+.wood-comparison__body {
+  border-top: 1px solid var(--line);
+  padding: clamp(10px, 2vw, 22px);
+}
+
+.wood-comparison__body p {
+  margin: 0 0 12px;
+  color: #5d5c54;
+  font-size: 13px;
+}
+
+.wood-comparison__samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 18px);
+}
+
+.wood-comparison__sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: clamp(5px, 1vw, 12px);
+  background: #fffefa;
+}
+
+.wood-comparison__sample figure {
+  margin: 0;
+}
+
+.wood-comparison__sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: #e5e2dc;
+}
+
+.wood-comparison__sample figcaption {
+  padding: 8px 2px 2px;
+  font-size: clamp(13px, 1.9vw, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wood-comparison__select,
+.wood-comparison__apply {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink);
+  background: #fffefa;
+  font: inherit;
+  font-size: 16px;
+}
+
+.wood-comparison__apply {
+  margin-top: auto;
+  color: #fff;
+  background: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wood-comparison__apply[aria-disabled=true] {
+  border-color: #b6c1b6;
+  color: var(--green);
+  background: #e7ece5;
+  cursor: default;
+}
+
+.wood-comparison__body .wood-comparison__status {
+  margin: 10px 0 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.wood-comparison__status:empty {
+  margin: 0;
+}
+
+.wood-comparison__shortcut {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+
+.wood-comparison :focus-visible,
+.wood-comparison__shortcut:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wood-comparison > summary:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 720px) {
+  .wood-comparison {
+    scroll-margin-top: 8px;
+  }
+}

@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="../assets/css/typography.css">
 <link rel="stylesheet" href="tool-layout.css">
 <link rel="stylesheet" href="workshop-theme.css">
+<link rel="stylesheet" href="../assets/css/studio-films.css?v=20261209-faststart">
+<link rel="stylesheet" href="../assets/css/studio-transitions.css?v=1">
+<script defer src="../assets/js/studio-films.js?v=20261209-faststart"></script>
 </head>
 <body class="canva-configurator">
 <header>
@@ -89,7 +92,7 @@
 <span>ВАШ ПРЕДМЕТ / 3D</span>
 <span id="preview-status" role="status">Загружаем модель</span>
 </div>
-<iframe id="live-preview" title="Живая 3D-визуализация выбранных параметров" src="showroom.html?embed=1&amp;item=flora&amp;v=20261206-blender" loading="eager">
+<iframe id="live-preview" title="Живая 3D-визуализация выбранных параметров" src="showroom.html?embed=1&amp;item=flora&amp;v=20261208-wood" loading="eager">
 </iframe>
 <p class="model-note">Меняйте форму, материал и размеры — модель обновляется. Вращайте её пальцем или мышью.</p>
 <div class="reference-frame">
@@ -102,6 +105,21 @@
 </p>
 <a id="preview-link" href="showroom.html">Рассмотреть концепцию в 3D</a>
 <p class="reference-note">3D показывает выбранную концепцию, фотография — реальный образец. Точный рисунок дерева, ботаника и конструкция уточняются с мастером. Размеры по умолчанию предварительные.</p>
+<details class="studio-films studio-films--compact" id="table-example">
+  <summary>Пример из Blender · орех и синяя смола</summary>
+  <div class="studio-films__examples">
+    <figure class="studio-clip">
+      <div class="studio-clip__screen">
+        <a class="studio-clip__preview" href="../assets/media/blender/table-workshop.mp4?v=20261209-faststart" aria-label="Смотреть 3D-обзор стола из ореха и смолы">
+          <img src="../assets/media/blender/table-workshop.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+          <span class="studio-clip__action" aria-hidden="true">Смотреть 3D-обзор</span>
+        </a>
+      </div>
+      <p class="studio-clip__status" role="status"></p>
+      <figcaption class="studio-clip__caption"><p>Пример сочетания материалов и графитовых опор.</p></figcaption>
+    </figure>
+  </div>
+</details>
 </aside>
 </div>
 <p class="disclaimer">Подбор формирует пожелания, а не готовый проект или обязательную смету. Возможность исполнения, точные размеры, толщина, материалы, сроки и стоимость согласуются с мастером. Фото комнаты из студии примерки в этот бриф не передаётся.</p>
@@ -109,11 +127,11 @@
 <a href="../privacy.html" target="_top">Политика обработки персональных данных</a>
 </p>
 </main>
-<script src="table-config.js">
+<script src="table-config.js?v=20261208-wood">
 </script>
 <script src="site-data.js">
 </script>
-<script src="configure.js">
+<script src="configure.js?v=20261208-wood">
 </script>
 <script src="projects.js">
 </script>

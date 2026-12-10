@@ -114,7 +114,7 @@
   });
 
   // Track only menu sections. Nested galleries and dialogs cannot steal the active tab.
-  const navLinks = [...document.querySelectorAll('.header-nav a[href^="#"]')];
+  const navLinks = [...document.querySelectorAll('.header-nav a[href^="#"], .mobile-nav-links a[href^="#"]')];
   const navTargets = [...new Map(navLinks.map(link => [link.hash, document.querySelector(link.hash)]))]
     .filter(([, target]) => target)
     .map(([hash, target]) => ({ hash, target }));
@@ -130,7 +130,7 @@
     const orderedTargets = navTargets
       .map(item => ({ ...item, top: item.target.getBoundingClientRect().top }))
       .sort((a, b) => a.top - b.top);
-    let activeHash = '#why';
+    let activeHash = '';
     for (const item of orderedTargets) {
       if (item.top <= activationLine) activeHash = item.hash;
     }

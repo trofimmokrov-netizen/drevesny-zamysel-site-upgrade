@@ -141,7 +141,6 @@
   <link rel="preload" href="./assets/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./assets/css/typography.css">
   <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="./assets/css/wood-preview.css" />
   <link rel="stylesheet" href="./assets/css/reviews.css?v=20261118-clean-cards" />
   <!-- Fetch the small interaction layer early, then apply it after page styles
        so hover, focus and active feedback wins the cascade without a late fetch. -->
@@ -162,13 +161,12 @@
     /* Defer offscreen sections on touch-sized screens. */
     @media (max-width: 900px), (pointer: coarse) {
       @supports (content-visibility: auto) {
-        #products, #why, #materials, #process, #articles, #reviews,
+        #products, #why, #process, #articles, #reviews,
         .location-map-section, #training, #partnership {
           content-visibility: auto;
         }
         #products { contain-intrinsic-size: auto 2450px; }
         #why { contain-intrinsic-size: auto 1650px; }
-        #materials { contain-intrinsic-size: auto 1350px; }
         #process { contain-intrinsic-size: auto 1700px; }
         #articles { contain-intrinsic-size: auto 3500px; }
         #reviews { contain-intrinsic-size: auto 1800px; }
@@ -184,12 +182,19 @@
        old Swiper/PhotoSwipe bundle here: it eagerly decoded every gallery photo. -->
 
   <link rel="stylesheet" href="./assets/css/home-refinements-v2-1.css?v=20261202-table-card" />
+  <link rel="stylesheet" href="./assets/css/studio-films.css?v=20261209-faststart" />
+  <link rel="stylesheet" href="./assets/css/home-studio-buttons.css?v=20261208-v5" />
+  <link rel="stylesheet" href="./assets/css/workshop-strip.css?v=20261208" />
+  <link rel="stylesheet" href="./assets/css/home-studio-v5.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/studio-transitions.css?v=1" />
+  <script defer src="./assets/js/workshop-strip.js?v=20261208"></script>
+  <script defer src="./assets/js/studio-films.js?v=20261209-faststart"></script>
 
 
   <link rel="stylesheet" href="./assets/css/interaction-polish.css?v=20261119-gallery-v24" />
 
 </head>
-<body>
+<body id="home">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
 <!-- HEADER & NAV -->
@@ -234,7 +239,7 @@
       <a href="mailto:drevesnyzamysel@mail.ru" class="header-address">drevesnyzamysel@mail.ru</a>
     </div>
 
-    <a href="#contact" class="header-cta btn-primary">Обсудить проект</a>
+    <a href="#contact" class="header-cta btn-primary home-studio-button" data-studio-icon="contact">Обсудить проект</a>
 
     <!-- Burger Button -->
     <button class="burger-btn" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
@@ -274,7 +279,7 @@
     </div>
     <a href="tel:+74952751423" class="header-phone">+7 (495) 275-14-23</a>
     <a href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" class="header-address-mobile" target="_blank" rel="noopener noreferrer" aria-label="Построить маршрут до мастерской в Яндекс Картах">г. Москва, дер. Губкино, 78 соор 5<br>10:00 - 19:00</a>
-    <a href="#contact" class="btn-primary mobile-cta">Обсудить проект</a>
+    <a href="#contact" class="btn-primary mobile-cta home-studio-button" data-studio-icon="contact">Обсудить проект</a>
   </div>
 </div>
 
@@ -294,44 +299,19 @@
         <a href="#products" class="hero-tag">Деревянные изделия</a>
       </div>
       <div class="hero-cta-row">
-        <a href="#request-form" class="btn-primary">
-          Получить расчёт лестницы
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </a>
-        <a href="#products" class="btn-outline">Посмотреть проекты <span aria-hidden="true">→</span></a>
-        <a href="./constructor.html" class="hero-builder-link">Собрать лестницу в 3D <span aria-hidden="true">↗</span></a>
+        <a href="#request-form" class="btn-primary home-studio-button" data-studio-icon="contact">Получить расчёт лестницы <span class="home-studio-button__arrow" aria-hidden="true">→</span></a>
+        <a href="#products" class="btn-outline home-studio-button home-studio-button--light" data-studio-icon="project">Посмотреть проекты <span class="home-studio-button__arrow" aria-hidden="true">→</span></a>
+        <a href="./constructor.html" class="hero-builder-link home-studio-button" data-studio-icon="stair">Собрать лестницу в 3D <span class="home-studio-button__arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- TICKER -->
-  <div class="ticker-wrap" aria-hidden="true">
-    <div class="ticker">
-      <span>10 лет опыта</span>
-      <span>·</span>
-      <span>Собственное производство</span>
-      <span>·</span>
-      <span>Гарантия качества</span>
-      <span>·</span>
-      <span>10 лет опыта</span>
-      <span>·</span>
-      <span>Собственное производство</span>
-      <span>·</span>
-      <span>Гарантия качества</span>
-      <span>·</span>
-      <span>10 лет опыта</span>
-      <span>·</span>
-      <span>Собственное производство</span>
-      <span>·</span>
-      <span>Гарантия качества</span>
-      <span>·</span>
-      <span>10 лет опыта</span>
-      <span>·</span>
-      <span>Собственное производство</span>
-      <span>·</span>
-      <span>Гарантия качества</span>
-      <span>·</span>
-    </div>
+  <div class="workshop-strip" id="workshop-strip">
+    <ul class="workshop-strip__list" role="list" aria-label="О мастерской">
+      <li><span class="workshop-strip__icon workshop-strip__icon--stair" aria-hidden="true"></span><span>10 лет опыта</span></li>
+      <li><span class="workshop-strip__icon workshop-strip__icon--project" aria-hidden="true"></span><span>Собственное производство</span></li>
+      <li><span class="workshop-strip__icon workshop-strip__icon--warranty" aria-hidden="true"></span><span>Гарантия качества</span></li>
+    </ul>
   </div>
 
   <!-- PRODUCTS -->
@@ -340,7 +320,7 @@
       <p class="section-label">Наше портфолио</p>
       <h2 class="section-title">Примеры наших работ</h2>
       <p class="section-sub">Форма лестницы зависит от проёма и высоты помещения: это может быть прямой, Г- или П-образный марш, площадка или забежные ступени. Инженер предложит подходящую конфигурацию на замере и подготовит проект.</p>
-
+      <a class="catalog-studio-link" href="#studio-films">Сборка и подсветка в 3D <span aria-hidden="true">↓</span></a>
       <div class="swiper products-slider" id="work-examples">
         <div class="swiper-wrapper">
           <!-- Слайд 1 -->
@@ -353,8 +333,8 @@
                 <h3>Лестницы закрытого типа</h3>
                 <p>Ступени и подступёнки образуют цельный, аккуратный марш. Подходит для классических и современных интерьеров. Каркас изготавливаем из швеллера или листового металла.</p>
                 <ul class="product-fit" aria-label="Особенности закрытой лестницы"><li>Подступёнки</li><li>Цельный силуэт</li><li>Каркас под отделку</li></ul>
-                <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
-                <a class="btn-card" href="./portfolio.html#zakrytye" id="btn-gallery-closedType" aria-label="Открыть примеры работ: лестницы закрытого типа">Примеры работ</a>
+                <a class="btn-card home-studio-button" href="#request-form" data-product-contact data-studio-icon="contact">Рассчитать стоимость</a>
+                <a class="btn-card home-studio-button home-studio-button--light" href="./portfolio.html#zakrytye" id="btn-gallery-closedType" aria-label="Открыть примеры работ: лестницы закрытого типа" data-studio-icon="project">Примеры работ</a>
               </div>
             </article>
           </div>
@@ -369,8 +349,8 @@
                 <h3>Лестницы открытого типа</h3>
                 <p>Ступени без подступёнков пропускают свет и визуально облегчают интерьер. Каркас остаётся частью дизайна: можно выбрать форму косоура и цвет окраски.</p>
                 <ul class="product-fit" aria-label="Особенности открытой лестницы"><li>Больше света</li><li>Открытые ступени</li><li>Выбор каркаса</li></ul>
-                <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
-                <a class="btn-card" href="./portfolio.html#otkrytye" id="btn-gallery-openType" aria-label="Открыть примеры работ: лестницы открытого типа">Примеры работ</a>
+                <a class="btn-card home-studio-button" href="#request-form" data-product-contact data-studio-icon="contact">Рассчитать стоимость</a>
+                <a class="btn-card home-studio-button home-studio-button--light" href="./portfolio.html#otkrytye" id="btn-gallery-openType" aria-label="Открыть примеры работ: лестницы открытого типа" data-studio-icon="project">Примеры работ</a>
               </div>
             </article>
           </div>
@@ -385,8 +365,8 @@
                 <h3>Обшивка бетонных лестниц</h3>
                 <p>Превратим бетонное основание в завершённую лестницу: подберём отделку ступеней, подступёнков, боковин и ограждения под интерьер.</p>
                 <ul class="product-fit" aria-label="Особенности обшивки бетонной лестницы"><li>Для готового бетона</li><li>Дерево и отделка</li><li>Единый стиль</li></ul>
-                <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
-                <a class="btn-card" href="./portfolio.html#otdelka-betona" id="btn-gallery-covering" aria-label="Открыть примеры работ: обшивка бетонных лестниц">Примеры работ</a>
+                <a class="btn-card home-studio-button" href="#request-form" data-product-contact data-studio-icon="contact">Рассчитать стоимость</a>
+                <a class="btn-card home-studio-button home-studio-button--light" href="./portfolio.html#otdelka-betona" id="btn-gallery-covering" aria-label="Открыть примеры работ: обшивка бетонных лестниц" data-studio-icon="project">Примеры работ</a>
               </div>
             </article>
           </div>
@@ -401,8 +381,8 @@
                 <h3>Ограждения</h3>
                 <p>Изготавливаем ограждения, которые поддерживают стиль лестницы и помогают безопасно пользоваться маршем: деревянные, металлические, комбинированные и стеклянные.</p>
                 <ul class="product-fit" aria-label="Варианты ограждений"><li>Металл</li><li>Стекло</li><li>Дерево и ковка</li></ul>
-                <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
-                <a class="btn-card" href="./portfolio.html#ograzhdeniya" id="btn-gallery-fences" aria-label="Открыть примеры работ: ограждения">Примеры работ</a>
+                <a class="btn-card home-studio-button" href="#request-form" data-product-contact data-studio-icon="contact">Рассчитать стоимость</a>
+                <a class="btn-card home-studio-button home-studio-button--light" href="./portfolio.html#ograzhdeniya" id="btn-gallery-fences" aria-label="Открыть примеры работ: ограждения" data-studio-icon="project">Примеры работ</a>
               </div>
             </article>
           </div>
@@ -417,8 +397,8 @@
                 <h3>Деревянные изделия</h3>
                 <p>Изготавливаем мебель и детали интерьера из дерева: шкафы, столы, стеновые панели и перегородки для зонирования.</p>
                 <ul class="product-fit" aria-label="Примеры изделий"><li>Мебель</li><li>Стеновые панели</li><li>Под размеры проекта</li></ul>
-                <a class="btn-card" href="#request-form" data-product-contact>Рассчитать стоимость</a>
-                <a class="btn-card" href="./portfolio.html#izdeliya-iz-dereva" id="btn-gallery-wood" aria-label="Открыть примеры работ: деревянные изделия">Примеры работ</a>
+                <a class="btn-card home-studio-button" href="#request-form" data-product-contact data-studio-icon="contact">Рассчитать стоимость</a>
+                <a class="btn-card home-studio-button home-studio-button--light" href="./portfolio.html#izdeliya-iz-dereva" id="btn-gallery-wood" aria-label="Открыть примеры работ: деревянные изделия" data-studio-icon="project">Примеры работ</a>
               </div>
             </article>
           </div>
@@ -490,15 +470,17 @@
         </div>
       </a>
 
-      <div class="portfolio-resources staircase-upgrades">
-        <a class="portfolio-resource" href="#request-form" data-lead-service="Переделка лестницы">
+      <div class="portfolio-resources staircase-upgrades" id="stair-services">
+        <a class="portfolio-resource portfolio-resource--studio" href="#request-form" data-lead-service="Переделка лестницы">
+          <img class="portfolio-resource__model" src="./assets/media/blender/service-renovation.webp" alt="" width="288" height="216" loading="lazy" decoding="async">
           <span class="portfolio-resource__copy">
             <strong>Переделка готовой лестницы</strong>
             <span>Если в лестнице, которую сделал другой мастер, есть дефекты, осмотрим конструкцию и отделку. Предложим варианты исправления. Объём, стоимость и сроки согласуем до начала работ и зафиксируем в договоре.</span>
           </span>
           <span class="portfolio-resource__action">Обсудить переделку <span aria-hidden="true">→</span></span>
         </a>
-        <a class="portfolio-resource" href="./elektrosnabzhenie/#stair-lighting">
+        <a class="portfolio-resource portfolio-resource--studio" href="./elektrosnabzhenie/#stair-lighting">
+          <img class="portfolio-resource__model" src="./assets/media/blender/service-lighting.webp" alt="" width="288" height="216" loading="lazy" decoding="async">
           <span class="portfolio-resource__copy">
             <strong>Подсветка готовой лестницы</strong>
             <span>Добавим подсветку к готовой лестнице или обновим существующую. На осмотре обсудим варианты установки с учётом конструкции и отделки. Работы и стоимость согласуем отдельно.</span>
@@ -512,7 +494,7 @@
           <h3 id="home-project-film-title">Как лестница смотрится в интерьере</h3>
           <p>В коротком ролике видны деревянные ступени, ограждение и то, как дневной свет проходит через открытый марш. Расскажите о вашем проёме, и мы подберём конструкцию под планировку дома.</p>
           <div class="home-project-film__links">
-            <a class="portfolio-resource__action" href="#request-form">Рассчитать лестницу</a>
+            <a class="portfolio-resource__action home-studio-button" href="#request-form" data-studio-icon="contact">Рассчитать лестницу</a>
             <a href="./portfolio-media/index.html">Все фото и видео <span aria-hidden="true">→</span></a>
             <a href="./articles/zayavka-na-raschet-lestnicy/index.html">Что отправить для расчёта</a>
           </div>
@@ -583,6 +565,49 @@
       <div class="why-extra-image">
         <img src="./assets/images/factory2.webp?v=20260828" alt="Цех компании Древесный Замысел — производство лестниц и мебели" title="Собственное производство лестниц и мебели — Древесный Замысел" loading="lazy" decoding="async" width="1280" height="1169">
       </div>
+    </div>
+  </section>
+
+  <section class="studio-films" id="studio-films" aria-labelledby="studio-films-heading">
+    <img class="studio-films__backdrop" src="./assets/media/blender/studio-backdrop.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+    <div class="studio-films__inner">
+      <header class="studio-films__header">
+        <h2 id="studio-films-heading">Как устроена лестница</h2>
+        <p>Две 3D-визуализации мастерской показывают, как крепятся ступени и как включается подсветка.</p>
+      </header>
+      <div class="studio-films__grid">
+        <figure class="studio-clip">
+          <div class="studio-clip__screen">
+            <a class="studio-clip__preview" href="./assets/media/blender/monokosour-assembly.mp4?v=20261209-faststart" aria-label="Смотреть сборку лестницы на монокосоуре">
+              <img src="./assets/media/blender/monokosour-assembly.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+              <span class="studio-clip__action" aria-hidden="true">Смотреть сборку</span>
+            </a>
+          </div>
+          <p class="studio-clip__status" role="status"></p>
+          <figcaption class="studio-clip__caption">
+            <h3>Сборка на монокосоуре</h3>
+            <p>На центральную стальную балку устанавливают опоры, дубовые ступени и ограждение.</p>
+          </figcaption>
+        </figure>
+        <figure class="studio-clip">
+          <div class="studio-clip__screen">
+            <a class="studio-clip__preview" href="./assets/media/blender/cantilever-lighting.mp4?v=20261209-faststart" aria-label="Смотреть подсветку консольной лестницы">
+              <img src="./assets/media/blender/cantilever-lighting.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+              <span class="studio-clip__action" aria-hidden="true">Смотреть подсветку</span>
+            </a>
+          </div>
+          <p class="studio-clip__status" role="status"></p>
+          <figcaption class="studio-clip__caption">
+            <h3>Подсветка консольной лестницы</h3>
+            <p>Тёплый свет последовательно включается снизу вверх, подсвечивая край каждой ступени.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <a class="studio-films__link" href="./constructor.html">
+        <span class="studio-films__link-mark" aria-hidden="true"></span>
+        <span>Посмотреть свой вариант в 3D</span>
+        <span class="studio-films__link-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -718,7 +743,7 @@
             <div class="meta-row"><span>Монтаж</span><span>Включён</span></div>
             <div class="meta-row"><span>Гарантия</span><span>10 лет</span></div>
           </div>
-          <a href="#contact" class="btn-primary" style="width:100%; justify-content:center;">
+          <a href="#contact" class="btn-primary home-studio-button" data-studio-icon="contact" style="width:100%; justify-content:center;">
             Обсудить проект
           </a>
         </div>
@@ -853,7 +878,7 @@
           </a>
         </article>
       </div>
-      <div class="articles-all-link"><a class="btn-secondary" href="./articles/">Читать все статьи <span aria-hidden="true">→</span></a></div>
+      <div class="articles-all-link"><a class="btn-secondary home-studio-button home-studio-button--light" href="./articles/">Читать все статьи <span class="home-studio-button__arrow" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -875,8 +900,8 @@
           </div>
           <p class="reviews-text">Отзывы клиентов о лестницах и изделиях мастерской. Ниже — тексты из предоставленной подборки Яндекс Карт.</p>
         </div>
-        <a class="btn-primary reviews-button" href="https://yandex.ru/maps/org/drevesny_zamysel/137748761398/reviews/?ll=37.463763%2C55.532365&amp;z=17" target="_blank" rel="noopener noreferrer" aria-label="Открыть отзывы о Древесном Замысле на Яндекс Картах">
-          Читать все отзывы
+        <a class="btn-primary reviews-button home-studio-button home-studio-button--light" href="https://yandex.ru/maps/org/drevesny_zamysel/137748761398/reviews/?ll=37.463763%2C55.532365&amp;z=17" target="_blank" rel="noopener noreferrer" aria-label="Открыть отзывы о Древесном Замысле на Яндекс Картах">
+          Читать все отзывы <span class="home-studio-button__arrow" aria-hidden="true">↗</span>
         </a>
       </div>
       <div class="reviews-featured" aria-label="Отзывы клиентов">
@@ -1050,13 +1075,13 @@
         <h2 id="location-map-heading">Мастерская в Губкино</h2>
         <p class="location-map-address">г. Москва, НАО, район Коммунарка,<br>деревня Губкино, 78, сооружение 5</p>
         <p class="location-map-note">Постройте маршрут до мастерской. Фотографии помогут найти вход на территории.</p>
-        <a class="btn-primary location-route-link" href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a>
+        <a class="btn-primary location-route-link home-studio-button" href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут <span class="home-studio-button__arrow" aria-hidden="true">↗</span></a>
         <a class="location-photo-link" href="./kak-proyti/">Как пройти по фотографиям <span aria-hidden="true">→</span></a>
         <a class="location-org-link" href="https://yandex.ru/maps/213/moscow/?ll=37.463871%2C55.532402&amp;mode=poi&amp;poi%5Bpoint%5D=37.463958%2C55.532426&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D137748761398&amp;z=18.81" target="_blank" rel="noopener noreferrer">Открыть карточку мастерской на карте</a>
       </div>
       <a class="location-map-preview" href="https://yandex.ru/maps/?rtext=~55.532426%2C37.463958&amp;rtt=auto" target="_blank" rel="noopener noreferrer" aria-label="Построить маршрут до мастерской в Яндекс Картах">
-        <iframe data-src="https://yandex.ru/map-widget/v1/?um=constructor%3A3b21518626f7554839f286853f774f6ad5ae718ef8525c85d8d5b15a4008a551&amp;source=constructor" title="Расположение мастерской «Древесный Замысел» на Яндекс Картах" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
-        <span class="location-map-hint" aria-hidden="true">Встроенная карта загрузится после разрешения внешних сервисов. Маршрут доступен по кнопке выше.</span>
+        <img src="./assets/images/route/06-facade.webp" width="720" height="1280" alt="Вход в мастерскую со стороны синего фасада" loading="lazy" decoding="async">
+        <span class="location-map-hint" aria-hidden="true">Открыть маршрут в Яндекс Картах ↗</span>
       </a>
     </div>
   </section>
@@ -1089,7 +1114,7 @@
       <div class="training-offer">
         <span class="training-offer__label">Стоимость курса</span>
         <strong class="training-price">55 000 <span>₽</span></strong>
-        <button class="btn-primary" type="button" data-chat-interest="Обучение столярному делу">Узнать об обучении <span aria-hidden="true">↗</span></button>
+        <button class="btn-primary home-studio-button home-studio-button--light" type="button" data-chat-interest="Обучение столярному делу" data-studio-icon="contact">Узнать об обучении <span class="home-studio-button__arrow" aria-hidden="true">↗</span></button>
         <a class="training-form-link" href="#contact" data-training-cta>Оставить телефон в форме</a>
         <details class="training-offer__details">
           <summary>Даты, оплата и сертификат</summary>
@@ -1161,7 +1186,7 @@
             </div></details>
             <button class="cooperation-overview__link" type="button" data-open-direction="cooperation-project-formats">Подробно о форматах <span aria-hidden="true">↘</span></button>
             <p class="cooperation-overview__request-note">В запросе укажите телефон и коротко опишите объект. Менеджер поможет определить, какой этап можно обсудить совместно.</p>
-            <button class="cooperation-overview__request" type="button" data-chat-interest="Партнёрство по совместным проектам">Оставить запрос на сотрудничество</button>
+            <button class="cooperation-overview__request home-studio-button" type="button" data-chat-interest="Партнёрство по совместным проектам" data-studio-icon="contact">Оставить запрос на сотрудничество</button>
           </article>
           <article class="cooperation-overview__card cooperation-overview__card--future">
             <span class="cooperation-overview__eyebrow">Первый шаг — оценить регион</span>
@@ -1177,7 +1202,7 @@
             </div></details>
             <button class="cooperation-overview__link" type="button" data-open-direction="cooperation-regional-pilot">Подробно о запуске <span aria-hidden="true">↘</span></button>
             <p class="cooperation-overview__request-note">Укажите телефон, город и опыт команды. Первый разговор поможет оценить спрос и возможность пилотного проекта.</p>
-            <button class="cooperation-overview__request" type="button" data-chat-interest="Региональное партнёрство">Оставить запрос по региону</button>
+            <button class="cooperation-overview__request home-studio-button" type="button" data-chat-interest="Региональное партнёрство" data-studio-icon="contact">Оставить запрос по региону</button>
           </article>
           <article class="cooperation-overview__card cooperation-overview__card--future">
             <span class="cooperation-overview__eyebrow">Будущий формат</span>
@@ -1194,7 +1219,7 @@
             </div></details>
             <button class="cooperation-overview__link" type="button" data-open-direction="cooperation-franchise-value">Подробно о франшизе <span aria-hidden="true">↘</span></button>
             <p class="cooperation-overview__request-note">Укажите телефон, регион и опыт. Это предварительный интерес, а не запись в действующую франшизу.</p>
-            <button class="cooperation-overview__request" type="button" data-chat-interest="Предварительный интерес к будущей франшизе">Оставить предварительный запрос по франшизе</button>
+            <button class="cooperation-overview__request home-studio-button" type="button" data-chat-interest="Предварительный интерес к будущей франшизе" data-studio-icon="contact">Оставить предварительный запрос по франшизе</button>
           </article>
         </div>
         <div class="cooperation-start" aria-label="Первые шаги к сотрудничеству">
@@ -1271,7 +1296,7 @@
             <div class="direction-detail__body"><p>Обсудить идею могут предприниматели и команды, которые уже работают с частными заказчиками, строительством, интерьером или монтажом и хотят оценить спрос на лестницы в своём регионе. Это ориентир для первого разговора, а не утверждённые требования к франчайзи.</p><p>Чтобы начать, оставьте телефон, город и коротко расскажите о своём опыте, команде и интересующем формате. Сначала стороны оценят местный спрос и возможность пилотных проектов; модель, вложения, поддержку и договорные условия можно обсуждать после отдельной проработки. Предварительный запрос ни к чему не обязывает.</p></div>
           </details>
         </div>
-        <button class="training-chat-trigger" type="button" data-chat-interest="Партнёрство по проектам">Оставить запрос на партнёрство <span aria-hidden="true">↗</span></button>
+        <button class="training-chat-trigger home-studio-button" type="button" data-chat-interest="Партнёрство по проектам" data-studio-icon="contact">Оставить запрос на партнёрство <span class="home-studio-button__arrow" aria-hidden="true">↗</span></button>
         <a class="training-form-link" href="#contact" data-partnership-cta="projects" data-interest="Партнёрство по проектам" data-contact-note="Запрос по сотрудничеству в совместных проектах. Оставьте телефон и укажите город или направление работы — менеджер свяжется, чтобы обсудить возможный формат.">Оставить телефон через форму</a>
       </article>
       <article class="training-note training-note--chat">
@@ -1348,7 +1373,7 @@
       <div class="cookie-banner" id="cookieBanner" role="region" aria-live="polite" aria-label="Уведомление об использовании cookie">
   <div class="cookie-banner__text">
     <strong>Настройки cookie и внешних сервисов</strong>
-    Чат Битрикс24, Яндекс Карты и Метрика включаются только после разрешения. Форма заявки работает отдельно; согласие на обработку данных оформляется в форме. <a class="cookie-banner__policy" href="./privacy.html">Политика обработки данных</a>.
+    Метрика и автоматическая загрузка чата Битрикс24 включаются после разрешения. Согласие на обработку данных оформляется отдельно в форме заявки. <a class="cookie-banner__policy" href="./privacy.html">Политика обработки данных</a>.
   </div>
   <button class="cookie-banner__reject" id="cookieRejectButton" type="button">Отклонить необязательные</button>
   <button class="cookie-banner__accept" id="cookieAcceptButton" type="button">Разрешить сервисы</button>
@@ -1383,7 +1408,7 @@
       <label for="trainingChatExperience">Коротко о вашем опыте или команде <span>(необязательно)</span></label><textarea id="trainingChatExperience" name="experience" rows="3" maxlength="300" placeholder="Например, занимаемся строительством частных домов"></textarea>
     </div>
     <label class="training-chat-dialog__consent"><input type="checkbox" name="privacyConsent" required><span>Согласен(на) на обработку телефона и указанных сведений для ответа на этот запрос. <a href="./consent.html" target="_blank" rel="noopener">Текст согласия</a> · <a href="./privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>.</span></label>
-    <button class="btn-primary" type="submit">Скопировать запрос и открыть чат</button>
+    <button class="btn-primary home-studio-button" type="submit" data-studio-icon="contact">Скопировать запрос и открыть чат</button>
     <p class="training-chat-dialog__hint">Тема и телефон передадутся менеджеру, а текст скопируется. В открытом чате вставьте его в поле сообщения (на компьютере — Ctrl+V, на телефоне — нажмите поле и выберите «Вставить») и отправьте.</p>
     <p class="training-chat-dialog__status" id="trainingChatStatus" role="status" aria-live="polite"></p>
   </form>
@@ -1399,7 +1424,7 @@
   <button class="chat-handoff-toast__close" type="button" aria-label="Закрыть подсказку">×</button>
 </aside>
 
-<script src="./assets/js/home-interactions-v2.js?v=20261207-mobile-contact"></script>
+<script src="./assets/js/home-interactions-v2.js?v=20261208-v5"></script>
 <script defer src="./assets/js/mobile-contact-widget.js?v=20261207"></script>
 <script>
   (function(w,d,u){
@@ -1407,35 +1432,6 @@
     function loadOptionalServices(){
       if(loaded)return;
       loaded=true;
-      var map=d.querySelector('.location-map-preview iframe[data-src]');
-      if(map){
-        var mapPreview=map.closest('.location-map-preview');
-        var loadMap=function(){
-          if(!map.dataset.src)return;
-          map.src=map.dataset.src;
-          map.removeAttribute('data-src');
-        };
-        if(mapPreview&&'IntersectionObserver' in w){
-          var mapObserver=new IntersectionObserver(function(entries,observer){
-            if(!entries.some(function(entry){return entry.isIntersecting;}))return;
-            loadMap();
-            observer.disconnect();
-          },{rootMargin:'320px 0px',threshold:0.01});
-          mapObserver.observe(mapPreview);
-        }else if(mapPreview){
-          var checkMapDistance=function(){
-            if(mapPreview.getBoundingClientRect().top>w.innerHeight+320)return;
-            loadMap();
-            w.removeEventListener('scroll',checkMapDistance);
-            w.removeEventListener('resize',checkMapDistance);
-          };
-          w.addEventListener('scroll',checkMapDistance,{passive:true});
-          w.addEventListener('resize',checkMapDistance,{passive:true});
-          checkMapDistance();
-        }else{
-          loadMap();
-        }
-      }
       // Keep the chat available while letting the first screen render before
       // the third-party widget adds its scripts, styles and floating UI.
       var loadChat=function(){
@@ -1453,7 +1449,7 @@
     catch (_) {}
   })(window,document,'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_1_mxd7ow.js');
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261207-mobile-contact" />
+<link rel="stylesheet" href="./assets/css/home-refinements-v2-2.css?v=20261208-v5" />
 <style id="motion-css-fallback">
   @keyframes motion-lite-rise {
     from { transform:translate3d(0,9px,0); }
@@ -1475,8 +1471,7 @@
   }
 </style>
 <link rel="stylesheet" href="./assets/css/home-refinements-v2-3.css" />
-<script defer src="./assets/js/wood-preview.js?v=20261109-walnut-webp"></script>
-<script defer src="./assets/js/motion-loader.js?v=20261118-loader-v28"></script>
+<script defer src="./assets/js/motion-loader.js?v=20261208-v5"></script>
 <link rel="stylesheet" href="./assets/css/home-refinements-v2-4.css?v=20261129-woodwork" />
 <script>
   (() => {
@@ -1494,6 +1489,7 @@
         previewImage.alt = image.alt;
         caption.textContent = `${name} · пример текстуры`;
         returnFocus = button;
+        button.focus({ preventScroll: true });
         dialog.showModal();
         closeButton.focus({ preventScroll: true });
       });
@@ -1502,12 +1498,15 @@
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       previewImage.removeAttribute('src');
-      if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+      const trigger = returnFocus;
       returnFocus = null;
+      requestAnimationFrame(() => {
+        if (!dialog.open && trigger?.isConnected) trigger.focus({ preventScroll: true });
+      });
     });
   })();
 </script>
-<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261129-woodwork" />
+<link rel="stylesheet" href="./assets/css/home-refinements-v2-5.css?v=20261208-layout" />
 
 </body>
 </html>

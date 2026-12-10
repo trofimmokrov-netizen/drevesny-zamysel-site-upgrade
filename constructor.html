@@ -31,6 +31,11 @@
 <link rel="icon" href="./favicons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/css/stair-configurator.css?v=20261105-risers-v1">
 <link rel="stylesheet" href="./assets/css/constructor-mobile.css?v=20261207-wood-species">
+<link rel="stylesheet" href="./assets/css/wood-comparison.css?v=20261209">
+<link rel="stylesheet" href="./assets/css/studio-films.css?v=20261209-faststart">
+<link rel="stylesheet" href="./assets/css/studio-transitions.css?v=1">
+<script defer src="./assets/js/studio-films.js?v=20261209-faststart"></script>
+<script defer src="./assets/js/wood-comparison.js?v=20261209"></script>
 <script defer src="./assets/js/stair-materials.js?v=20261207-wood-species"></script>
 <script defer src="./assets/js/stair-motion.js?v=20261206"></script>
 <script defer src="./assets/js/stair-tread.js?v=20261207"></script>
@@ -71,6 +76,59 @@
   <button class="icon-button" id="playAssembly" type="button">Показать сборку</button>
   <span class="viewer-playback__status" id="assemblyStatus" role="status"></span>
 </div></div>
+<details class="wood-comparison" id="wood-comparison">
+  <summary>Сравнить породы дерева</summary>
+  <div class="wood-comparison__body">
+    <p>Фактуры в одинаковом освещении. Оттенок готовых ступеней зависит от древесины и покрытия.</p>
+    <div class="wood-comparison__samples">
+      <div class="wood-comparison__sample" data-wood="american-white-oak">
+        <select class="wood-comparison__select" aria-label="Образец слева" hidden></select>
+        <figure>
+          <img src="./assets/media/blender/wood-sample-american-white-oak.webp" alt="Светлая древесина с выраженным рисунком волокон" width="480" height="320" loading="lazy" decoding="async">
+          <figcaption>Американский белый дуб</figcaption>
+        </figure>
+        <button class="wood-comparison__apply" type="button" hidden>Выбрать</button>
+      </div>
+      <div class="wood-comparison__sample" data-wood="hard-maple">
+        <select class="wood-comparison__select" aria-label="Образец справа" hidden></select>
+        <figure>
+          <img src="./assets/media/blender/wood-sample-hard-maple.webp" alt="Светлая древесина с тонким рисунком волокон" width="480" height="320" loading="lazy" decoding="async">
+          <figcaption>Сахарный клён</figcaption>
+        </figure>
+        <button class="wood-comparison__apply" type="button" hidden>Выбрать</button>
+      </div>
+    </div>
+    <p class="wood-comparison__status" role="status"></p>
+  </div>
+</details>
+<details class="studio-films studio-films--compact" id="studio-films">
+  <summary>Видеопримеры сборки и подсветки</summary>
+  <div class="studio-films__examples">
+    <p>Две модели из Blender с заранее выбранными размерами и материалами.</p>
+    <div class="studio-films__grid">
+      <figure class="studio-clip">
+        <div class="studio-clip__screen">
+          <a class="studio-clip__preview" href="./assets/media/blender/monokosour-assembly.mp4?v=20261209-faststart" aria-label="Смотреть сборку лестницы на монокосоуре">
+            <img src="./assets/media/blender/monokosour-assembly.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+            <span class="studio-clip__action" aria-hidden="true">Смотреть сборку</span>
+          </a>
+        </div>
+        <p class="studio-clip__status" role="status"></p>
+        <figcaption class="studio-clip__caption"><h3>Сборка на монокосоуре</h3></figcaption>
+      </figure>
+      <figure class="studio-clip">
+        <div class="studio-clip__screen">
+          <a class="studio-clip__preview" href="./assets/media/blender/cantilever-lighting.mp4?v=20261209-faststart" aria-label="Смотреть подсветку консольной лестницы">
+            <img src="./assets/media/blender/cantilever-lighting.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+            <span class="studio-clip__action" aria-hidden="true">Смотреть подсветку</span>
+          </a>
+        </div>
+        <p class="studio-clip__status" role="status"></p>
+        <figcaption class="studio-clip__caption"><h3>Подсветка консольной лестницы</h3></figcaption>
+      </figure>
+    </div>
+  </div>
+</details>
 <div class="spec-strip" aria-live="polite"><div><span>Высота подъёма</span><strong id="riseReadout">200 мм</strong></div><div><span>Количество ступеней</span><strong id="stepsReadout">14</strong></div><div><span>Ширина марша</span><strong id="widthReadout">900 мм</strong></div></div>
 <section class="space-estimate" id="spaceEstimate" aria-labelledby="spaceEstimateTitle"><div class="space-estimate__heading"><span class="eyebrow">Проверка места</span><h2 id="spaceEstimateTitle">Сколько пространства займёт лестница</h2></div><div class="space-estimate__metrics" aria-live="polite" aria-atomic="true"><div><span>Габарит в плане</span><strong id="footprintDimensions">3920 × 900 мм</strong></div><div><span>Площадь по внешним габаритам</span><strong id="projectedArea">3,53 м²</strong></div><div><span>Площадка</span><strong id="landingDimensions">—</strong></div><div id="underSpaceMetric" hidden><span>Эскиз под первым маршем · длина × ширина, высота до</span><strong id="underSpaceDimensions">—</strong></div></div><figure class="footprint-plan"><figcaption>Схема сверху · приблизительное место на полу</figcaption><svg id="footprintPlan" viewBox="0 0 240 140" role="img" aria-label="Схема занимаемого лестницей места сверху"><rect class="footprint-plan__floor" x="0" y="0" width="240" height="140" rx="2"></rect><g id="footprintPlanShape"></g><g id="footprintPlanDimensions" aria-hidden="true"></g></svg></figure><p>Площадь и эскиз под маршем — предварительные оценки без учёта проёма, стен и монтажных зазоров. Точные размеры мебели и возможность установки проверит инженер на объекте.</p></section>
 <p class="comfort-note" id="comfortNote">Визуализация помогает сравнить варианты и не заменяет инженерный проект и замер.</p>
@@ -97,6 +155,7 @@
   <option value="larch">Лиственница</option>
   <option value="warm-oak" data-blender-finish="warm-oak" data-blender-surface>Европейский дуб · медовый тон</option>
 </select></label><button class="wood-preview-trigger" id="woodPreviewTrigger" type="button">Рассмотреть текстуру дерева</button>
+<a class="wood-comparison__shortcut" href="#wood-comparison">Сравнить породы дерева <span aria-hidden="true">↑</span></a>
 <div class="range-field"><label for="width"><span>Ширина марша</span><output id="widthValue">900 мм</output></label><input id="width" type="range" min="700" max="1200" step="50" value="900"><div class="range-ends"><span>700 мм</span><span>1200 мм</span></div></div>
 <div class="range-field"><label for="height"><span>Высота между этажами</span><output id="heightValue">2800 мм</output></label><input id="height" type="range" min="2400" max="3400" step="100" value="2800"><div class="range-ends"><span>2400 мм</span><span>3400 мм</span></div></div>
 <div class="range-field"><label for="depth"><span>Глубина ступени</span><output id="depthValue">280 мм</output></label><input id="depth" type="range" min="230" max="320" step="10" value="280"><div class="range-ends"><span>230 мм</span><span>320 мм</span></div></div>

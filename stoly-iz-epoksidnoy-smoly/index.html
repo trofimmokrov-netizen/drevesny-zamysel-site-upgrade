@@ -52,6 +52,9 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
 <link rel="icon" href="../favicons/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="../assets/css/cookie-consent.css?v=20261202-settings">
 <link rel="stylesheet" href="workshop-theme.css?v=20261129-stoly">
+<link rel="stylesheet" href="../assets/css/studio-films.css?v=20261209-faststart">
+<link rel="stylesheet" href="../assets/css/studio-transitions.css?v=1">
+<script defer src="../assets/js/studio-films.js?v=20261209-faststart"></script>
 <script defer src="../assets/js/yandex-metrika-consent.js?v=20261106-counter-110344922"></script>
 <script defer src="../assets/js/yandex-metrika-goals.js?v=20261125-goals-v3"></script>
 <script defer src="../assets/js/cookie-consent-ui.js?v=20261202-settings" data-services="analytics"></script>
@@ -79,7 +82,7 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
 </section>
 
 <section class="story" id="story" aria-labelledby="story-title"><div class="story-stage"><div class="story-art" aria-hidden="true"><img class="story-layer story-wood" src="assets/images/detail-02.webp" alt="" loading="lazy" width="900" height="1200"><img class="story-layer story-botanical" src="assets/images/detail-03.webp" alt="" loading="lazy" width="900" height="1200"><img class="story-layer story-finished" src="assets/images/table-room.webp" alt="" loading="lazy" width="1000" height="1200"><div class="story-light"></div><svg class="story-orbit" viewBox="0 0 500 500" fill="none"><circle cx="250" cy="250" r="224"/><circle cx="250" cy="26" r="5" fill="currentColor"/><path d="M250 8v28M250 464v28M8 250h28M464 250h28"/></svg></div><div class="story-film" hidden><video id="story-video" playsinline muted loop preload="none" aria-label="Кадры обработки материала в мастерской"></video><span>КАДРЫ ИЗ МАСТЕРСКОЙ</span></div><div class="story-shade"></div><div class="story-content"><p class="eyebrow">Гербарий времени / одна работа</p><h2 class="story-title" id="story-title">То, что хочется<br><em>сохранить.</em></h2><div class="story-chapters"><article class="story-chapter" id="story-chapter-1"><span class="story-count">01 / Живая фактура</span><h3>У дерева<br>свой <em>почерк.</em></h3><p>Линии, которые невозможно повторить. Мы начинаем с рисунка материала, а не с шаблона.</p></article><article class="story-chapter" id="story-chapter-2"><span class="story-count">02 / Ботаническая композиция</span><h3>Мгновение<br>становится <em>вечностью.</em></h3><p>Лепестки и природные детали складываются в композицию. Прозрачная глубина смолы позволяет рассматривать её снова.</p></article><article class="story-chapter" id="story-chapter-3"><span class="story-count">03 / Ваше пространство</span><h3>У истории<br>появляется <em>дом.</em></h3><p>«Ботаника» целиком. Один стол, несколько ракурсов — и возможность увидеть его концепцию в вашей комнате.</p><a class="story-try" href="showroom.html?item=flora">Примерить у себя <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article></div><div class="story-bottom"><div class="story-steps" role="group" aria-label="Главы визуальной истории"><button type="button" data-story-step="0" aria-label="Глава 1: Живая фактура" aria-pressed="true"><span>01</span><i></i></button><button type="button" data-story-step="1" aria-label="Глава 2: Ботаническая композиция" aria-pressed="false"><span>02</span><i></i></button><button type="button" data-story-step="2" aria-label="Глава 3: Ваше пространство" aria-pressed="false"><span>03</span><i></i></button></div><a class="story-skip" href="#works">К коллекции ↓</a></div></div><div class="story-film-tools"><button type="button" id="story-film-toggle" aria-pressed="false">Кадры из мастерской <span aria-hidden="true">▷</span></button><span id="story-film-status" role="status"></span></div><div class="story-track" aria-hidden="true"><span></span></div></div></section>
-<section class="collection" id="works" aria-labelledby="works-title"><div class="section-shell"><div class="section-head reveal"><p class="eyebrow">Коллекция / авторские работы</p><h2 class="heading" id="works-title">Предметы<br><em>с внутренним миром.</em></h2><p>Авторские работы. Разные характеры. Откройте галерею, чтобы рассмотреть рисунок дерева, цвет и каждую деталь.</p></div><div class="catalog" id="catalog">
+<section class="collection" id="works" aria-labelledby="works-title"><div class="section-shell"><div class="section-head reveal"><p class="eyebrow">Коллекция / авторские работы</p><h2 class="heading" id="works-title">Предметы<br><em>с внутренним миром.</em></h2><p>Откройте галерею, чтобы рассмотреть рисунок дерева, цвет и детали готовых изделий.<br><a class="link-line" href="#table-visualization">Смотреть 3D-обзор стола <span aria-hidden="true">↓</span></a></p></div><div class="catalog" id="catalog">
       <article class="project project--hero">
         <a class="project-cover" data-project="0" href="assets/images/table-top.webp" aria-label="Рассмотреть Ботаника">
           <img src="assets/images/table-top.webp" alt="Ботаника — Круглый стол · кап и сухоцветы" width="1200" height="1600" loading="lazy" decoding="async">
@@ -140,6 +143,26 @@ body{background:var(--light)}.section-shell{max-width:1320px}.topbar.scrolled,.t
         </div>
       </article>
     </div><div class="collection-brief"><span>Есть своя идея?</span><a href="configure.html?v=20261018-projects">Собрать проект за 8 шагов <span aria-hidden="true">→</span></a></div><p class="catalog-tip reveal">Единственный рисунок природы. Индивидуальное исполнение.<span class="collection-size-note">Размеры моделей предварительные. Реальные габариты и толщину согласуем с мастерской.</span></p></div></section>
+
+<section class="studio-films" id="table-visualization" aria-labelledby="table-visualization-title">
+  <div class="studio-films__inner studio-films__feature">
+    <div>
+      <h2 id="table-visualization-title">Орех и смола крупным планом</h2>
+      <p>Камера обходит стол и приближается к столешнице, чтобы показать рисунок ореха и синей эпоксидной смолы.</p>
+      <a class="studio-films__link" href="configure.html?item=custom">Собрать свой стол в 3D <span class="studio-films__link-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <figure class="studio-clip">
+      <div class="studio-clip__screen">
+        <a class="studio-clip__preview" href="../assets/media/blender/table-workshop.mp4?v=20261209-faststart" aria-label="Смотреть 3D-обзор стола из ореха и смолы">
+          <img src="../assets/media/blender/table-workshop.webp" alt="" width="864" height="576" loading="lazy" decoding="async">
+          <span class="studio-clip__action" aria-hidden="true">Смотреть 3D-обзор</span>
+        </a>
+      </div>
+      <p class="studio-clip__status" role="status"></p>
+      <figcaption class="studio-clip__caption"><p>3D-визуализация из Blender.</p></figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="tumba-feature" id="tumba" aria-labelledby="tumba-title">
  <div class="section-shell tumba-feature__grid">

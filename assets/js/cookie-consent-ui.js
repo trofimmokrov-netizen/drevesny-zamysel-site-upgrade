@@ -4,10 +4,11 @@
   const siteRoot = currentScript ? new URL('../..', currentScript.src) : new URL('./', location.href);
   const policyUrl = new URL('privacy.html', siteRoot).href;
   const analyticsOnly = currentScript?.dataset.services === 'analytics';
+  const articleAd = currentScript?.dataset.services === 'analytics-and-ad';
   const articleFooter = document.querySelector('.article-site-footer');
   const serviceCopy = analyticsOnly
     ? 'Яндекс Метрика и Вебвизор включаются только после вашего разрешения. Если отклонить, статистика останется выключенной. Выбор можно изменить в настройках ниже.'
-    : 'Яндекс Метрика (статистика и Вебвизор), чат и карта загружаются после разрешения. Выбор можно изменить в настройках внизу страницы. Форма заявки остаётся доступна; её согласие оформляется отдельно.';
+    : 'Яндекс Метрика (статистика и Вебвизор) и автоматическая загрузка чата включаются после разрешения. Выбор можно изменить в настройках внизу страницы. Согласие на обработку данных оформляется отдельно в форме заявки.';
   let choice = '';
 
   try { choice = localStorage.getItem(consentKey) || ''; } catch (_) { /* Keep consent controls usable if storage is blocked. */ }
@@ -19,12 +20,14 @@
     banner.id = 'cookieBanner';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-live', 'polite');
-    const title = articleFooter ? 'Настройки аналитики' : 'Настройки cookie и внешних сервисов';
-    const description = articleFooter
+    const title = articleFooter && !articleAd ? 'Настройки аналитики' : 'Настройки cookie и внешних сервисов';
+    const description = articleAd
+      ? 'После разрешения включатся Яндекс Метрика с Вебвизором и один рекламный блок Яндекса в этой статье. Выбор можно изменить в этом разделе.'
+      : articleFooter
       ? 'Разрешите Яндекс Метрику и Вебвизор, чтобы помочь нам понять, как пользуются сайтом. Выбор можно изменить в этом разделе.'
       : `${serviceCopy} <a class="cookie-consent-banner__policy" href="${policyUrl}">Политика обработки данных</a>.`;
     const rejectLabel = articleFooter ? 'Только необходимые' : 'Отклонить необязательные';
-    const acceptLabel = articleFooter ? 'Разрешить аналитику' : 'Разрешить сервисы';
+    const acceptLabel = articleFooter && !articleAd ? 'Разрешить аналитику' : 'Разрешить сервисы';
     banner.setAttribute('aria-label', title);
     banner.innerHTML = `<div><strong class="cookie-consent-banner__title">${title}</strong><span>${description}</span></div><div class="cookie-consent-banner__actions"><button class="cookie-consent-banner__button cookie-consent-banner__button--reject" id="cookieRejectButton" type="button">${rejectLabel}</button><button class="cookie-consent-banner__button" id="cookieAcceptButton" type="button">${acceptLabel}</button></div>`;
     (articleFooter || document.body).append(banner);
